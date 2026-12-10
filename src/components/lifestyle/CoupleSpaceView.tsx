@@ -135,21 +135,21 @@ export default function CoupleSpaceView() {
             triggerHaptic(20);
             setLifestyleSubView('hub');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-bold text-neutral-400 hover:text-[var(--text-primary)] transition-all hover:scale-105 active:scale-95"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl shadow-sm bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] text-xs font-semibold text-gray-500 hover:text-[var(--text-primary)] transition-all active:scale-95"
         >
           <ChevronLeft className="w-4 h-4" /> Volver a Estilo de Vida
         </button>
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#d62725] to-[#f67f00] text-white flex items-center justify-center shadow-lg shadow-[#d62725]/20">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#d62725] to-[#f67f00] text-white flex items-center justify-center shadow-sm">
               <Heart className="w-6 h-6 fill-white" />
             </div>
             <div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-[#d62725] dark:text-[#fcbf48] flex items-center gap-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d62725] dark:text-[#fcbf48] flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> Nuestro Espacio
               </span>
-              <h1 className="text-2xl font-black text-[var(--text-primary)] tracking-tight">
+              <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
                 {authUser?.isPaired
                   ? `${activeUser.displayName} & ${authUser.partnerName}`
                   : 'Espacio de Pareja'}
@@ -158,8 +158,8 @@ export default function CoupleSpaceView() {
           </div>
 
           <div className="text-right hidden sm:block">
-            <span className="text-xs text-neutral-400 font-semibold">Sincronización de Pareja</span>
-            <p className="text-sm font-bold text-emerald-500 inline-flex items-center gap-1">
+            <span className="text-xs text-gray-500 font-semibold">Sincronización de Pareja</span>
+            <p className="text-sm font-semibold text-emerald-500 inline-flex items-center gap-1">
               {authUser?.isPaired ? (
                 <>
                   En sintonía <Heart className="w-3.5 h-3.5 fill-current" />
@@ -179,7 +179,7 @@ export default function CoupleSpaceView() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Compass className="w-5 h-5 text-[#f67f00]" />
-            <h2 className="text-base font-bold text-[var(--text-primary)]">
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">
               Sección A: Bucket List Juntos
             </h2>
           </div>
@@ -193,7 +193,7 @@ export default function CoupleSpaceView() {
                 triggerHaptic(20);
                 setIsAddingBucket(true);
               }}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#d62725] dark:text-[#fcbf48] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#d62725] dark:text-[#fcbf48] hover:underline cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Agregar Sueño
             </motion.div>
@@ -206,15 +206,15 @@ export default function CoupleSpaceView() {
             <motion.div
               layoutId="shared-couple-add-bucket"
               transition={{ duration: 0.3 }}
-              className="p-4 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-3"
+              className="p-4 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] space-y-3"
             >
               <form onSubmit={handleAddBucketItem} className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-[var(--text-primary)]">Nuevo Sueño del Bucket List</h4>
+                  <h4 className="text-xs font-semibold text-[var(--text-primary)]">Nuevo Sueño del Bucket List</h4>
                   <button
                     type="button"
                     onClick={() => setIsAddingBucket(false)}
-                    className="text-neutral-400 hover:text-[var(--text-primary)]"
+                    className="text-gray-500 hover:text-[var(--text-primary)]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -240,7 +240,7 @@ export default function CoupleSpaceView() {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="flex-1 flex items-center gap-2">
-                    <span className="text-[11px] text-neutral-400 font-bold">Progreso:</span>
+                    <span className="text-[11px] text-gray-500 font-semibold">Progreso:</span>
                     <input
                       type="range"
                       min="0"
@@ -250,13 +250,13 @@ export default function CoupleSpaceView() {
                       onChange={(e) => setNewBucketProgress(Number(e.target.value))}
                       className="flex-1 accent-[#d62725]"
                     />
-                    <span className="text-xs font-bold text-[var(--text-primary)] w-8 text-right">
+                    <span className="text-xs font-semibold text-[var(--text-primary)] w-8 text-right">
                       {newBucketProgress}%
                     </span>
                   </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-[#d62725] text-white font-bold text-xs shadow hover:bg-[#b51f1d] transition-all"
+                    className="px-4 py-2 rounded-xl bg-[#d62725] text-white font-semibold text-xs shadow-sm hover:bg-[#b51f1d] transition-all"
                   >
                     Guardar
                   </button>
@@ -268,20 +268,20 @@ export default function CoupleSpaceView() {
 
         {/* Horizontal Carousel o Empty State */}
         {bucketList.length === 0 ? (
-          <div className="p-8 rounded-[var(--radius-card)] bg-[var(--bg-surface-elevated)] border border-dashed border-[var(--border-subtle)] text-center space-y-2.5">
-            <div className="w-10 h-10 rounded-full bg-[var(--bg-base)] flex items-center justify-center mx-auto text-[#f67f00]">
+          <div className="p-8 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-dashed border-[var(--border-subtle)] text-center space-y-2.5">
+            <div className="w-10 h-10 rounded-xl bg-[var(--bg-base)] flex items-center justify-center mx-auto text-[#f67f00]">
               <Compass className="w-5 h-5" />
             </div>
-            <p className="text-xs font-bold text-[var(--text-primary)]">
+            <p className="text-xs font-semibold text-[var(--text-primary)]">
               Tu Bucket List está vacía
             </p>
-            <p className="text-[11px] text-neutral-400 max-w-xs mx-auto">
+            <p className="text-[11px] text-gray-500 max-w-xs mx-auto">
               Comiencen a soñar despiertos agregando su primer viaje o meta juntos.
             </p>
             <button
               type="button"
               onClick={() => setIsAddingBucket(true)}
-              className="mt-1 px-4 py-1.5 rounded-full bg-[#d62725] text-white font-bold text-xs shadow-sm active:scale-95 transition-transform inline-flex items-center gap-1.5"
+              className="mt-1 px-4 py-1.5 rounded-xl bg-[#d62725] text-white font-semibold text-xs shadow-sm active:scale-95 transition-transform inline-flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5 stroke-[3]" /> Agregar sueño
             </button>
@@ -291,7 +291,7 @@ export default function CoupleSpaceView() {
             {bucketList.map((item) => (
               <div
                 key={item.id}
-                className="snap-center shrink-0 w-72 sm:w-80 h-48 rounded-[var(--radius-card)] relative overflow-hidden group shadow-lg border border-black/10 dark:border-white/10"
+                className="snap-center shrink-0 w-72 sm:w-80 h-48 rounded-2xl relative overflow-hidden group border border-black/10 dark:border-white/10"
               >
                 {/* Background Image */}
                 <Image
@@ -307,27 +307,27 @@ export default function CoupleSpaceView() {
 
                 {/* Tag in top-left */}
                 {item.category && (
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-bold text-white tracking-wider uppercase">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-white tracking-wider uppercase">
                     {item.category}
                   </div>
                 )}
 
                 {/* Year badge top-right */}
                 {item.targetYear && (
-                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-md text-[10px] font-bold text-[#fcbf48]">
+                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-md text-[10px] font-semibold text-[#fcbf48]">
                     Meta {item.targetYear}
                   </div>
                 )}
 
                 {/* Content Bottom Overlay */}
                 <div className="absolute bottom-3 inset-x-3 space-y-2">
-                  <h3 className="text-base font-black text-white drop-shadow-md truncate">
+                  <h3 className="text-base font-semibold text-white truncate">
                     {item.title}
                   </h3>
 
                   {/* Overlaid Linear Progress Bar */}
                   <div className="space-y-1.5 p-2 rounded-xl bg-black/40 backdrop-blur-md border border-white/10">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-white">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-white">
                       <span>Avance</span>
                       <span className="text-[#fcbf48]">{item.progress}%</span>
                     </div>
@@ -343,7 +343,7 @@ export default function CoupleSpaceView() {
                   <div className="flex items-center justify-end gap-1.5 pt-0.5">
                     <button
                       onClick={() => updateBucketListProgress(item.id, Math.max(0, item.progress - 10))}
-                      className="px-2 py-0.5 rounded bg-black/40 hover:bg-black/70 text-[10px] font-bold text-white backdrop-blur-md transition-colors"
+                      className="px-2 py-0.5 rounded-lg shadow-sm bg-black/40 hover:bg-black/70 text-[10px] font-semibold text-white backdrop-blur-md transition-colors"
                       title="-10% progreso"
                     >
                       -10%
@@ -359,7 +359,7 @@ export default function CoupleSpaceView() {
                           });
                         }
                       }}
-                      className="px-2 py-0.5 rounded bg-[#d62725]/80 hover:bg-[#d62725] text-[10px] font-bold text-white backdrop-blur-md transition-colors"
+                      className="px-2 py-0.5 rounded-lg shadow-sm bg-[#d62725]/80 hover:bg-[#d62725] text-[10px] font-semibold text-white backdrop-blur-md transition-colors"
                       title="+10% progreso"
                     >
                       +10%
@@ -380,10 +380,10 @@ export default function CoupleSpaceView() {
           <div className="flex items-center gap-2">
             <Lightbulb className="w-5 h-5 text-[#fcbf48]" />
             <div>
-              <h2 className="text-base font-bold text-[var(--text-primary)]">
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">
                 Sección B: Date Kanban
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-gray-500">
                 Arrastra las tarjetas o usa las flechas para mover de Ideas a Planeadas
               </p>
             </div>
@@ -395,15 +395,15 @@ export default function CoupleSpaceView() {
           <div
             onDragOver={handleDragOver}
             onDrop={(e) => handleDrop(e, 'ideas')}
-            className="p-4 rounded-[var(--radius-card)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-3 min-h-[220px] flex flex-col justify-between"
+            className="p-4 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] space-y-3 min-h-[220px] flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
-                <span className="text-xs font-black uppercase tracking-wider text-[#f67f00] flex items-center gap-1.5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#f67f00] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#f67f00]" />
                   [ Ideas ]
                 </span>
-                <span className="text-[11px] font-bold text-neutral-400 bg-[var(--bg-base)] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-gray-500 bg-[var(--bg-base)] px-2 py-0.5 rounded-lg">
                   {ideasList.length}
                 </span>
               </div>
@@ -415,15 +415,15 @@ export default function CoupleSpaceView() {
                     key={card.id}
                     draggable
                     onDragStart={(e) => handleDragStart(e, card.id)}
-                    className="p-3.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] shadow-sm hover:border-[#f67f00]/50 transition-all cursor-grab active:cursor-grabbing group space-y-2"
+                    className="p-3.5 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[#f67f00]/50 transition-all cursor-grab active:cursor-grabbing group space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-bold text-[var(--text-primary)] leading-snug">
+                      <p className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
                         {card.title}
                       </p>
                       <button
                         onClick={() => deleteDateKanbanCard(card.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-neutral-400 hover:text-red-500 rounded transition-opacity"
+                        className="opacity-0 group-hover:opacity-100 p-1 text-gray-500 hover:text-red-500 rounded-lg transition-opacity"
                         title="Eliminar"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -431,12 +431,12 @@ export default function CoupleSpaceView() {
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-[10px] font-semibold text-neutral-400">
+                      <span className="text-[10px] font-semibold text-gray-500">
                         {card.category || 'Idea Romántica'}
                       </span>
                       <button
                         onClick={() => moveDateKanbanCard(card.id, 'planeadas')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f67f00]/10 text-[#f67f00] font-bold text-[10px] hover:bg-[#f67f00] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg shadow-sm bg-[#f67f00]/10 text-[#f67f00] font-semibold text-[10px] hover:bg-[#f67f00] hover:text-white transition-colors"
                         title="Mover a Planeadas"
                       >
                         Planear <MoveRight className="w-3 h-3" />
@@ -446,7 +446,7 @@ export default function CoupleSpaceView() {
                 ))}
 
                 {ideasList.length === 0 && (
-                  <div className="p-4 text-center text-xs text-neutral-400 border border-dashed border-[var(--border-subtle)] rounded-xl">
+                  <div className="p-4 text-center text-xs text-gray-500 border border-dashed border-[var(--border-subtle)] rounded-xl">
                     Arrastra o añade ideas aquí
                   </div>
                 )}
@@ -458,7 +458,6 @@ export default function CoupleSpaceView() {
               <form onSubmit={handleAddIdea} className="pt-2 flex gap-2">
                 <input
                   type="text"
-                  autoFocus
                   placeholder="Nueva idea para una cita..."
                   value={newIdeaText}
                   onChange={(e) => setNewIdeaText(e.target.value)}
@@ -466,14 +465,14 @@ export default function CoupleSpaceView() {
                 />
                 <button
                   type="submit"
-                  className="px-3 py-2 rounded-xl bg-[#f67f00] text-white font-bold text-xs"
+                  className="px-3 py-2 rounded-xl shadow-sm bg-[#f67f00] text-white font-semibold text-xs"
                 >
                   Ok
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsAddingIdea(false)}
-                  className="px-2 py-2 text-neutral-400 text-xs"
+                  className="px-2 py-2 text-gray-500 text-xs"
                 >
                   X
                 </button>
@@ -484,7 +483,7 @@ export default function CoupleSpaceView() {
                   triggerHaptic(20);
                   setIsAddingIdea(true);
                 }}
-                className="w-full py-2.5 rounded-xl border border-dashed border-[var(--border-subtle)] text-neutral-400 hover:text-[var(--text-primary)] hover:border-[#f67f00] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-xl shadow-sm border border-dashed border-[var(--border-subtle)] text-gray-500 hover:text-[var(--text-primary)] hover:border-[#f67f00] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Agregar Idea
               </button>
@@ -495,15 +494,15 @@ export default function CoupleSpaceView() {
           <div
             onDragOver={handleDragOver}
             onDrop={(e) => handleDrop(e, 'planeadas')}
-            className="p-4 rounded-[var(--radius-card)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-3 min-h-[220px] flex flex-col justify-between"
+            className="p-4 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] space-y-3 min-h-[220px] flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
-                <span className="text-xs font-black uppercase tracking-wider text-emerald-500 flex items-center gap-1.5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-500 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   [ Planeadas ]
                 </span>
-                <span className="text-[11px] font-bold text-neutral-400 bg-[var(--bg-base)] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-gray-500 bg-[var(--bg-base)] px-2 py-0.5 rounded-lg">
                   {plannedList.length}
                 </span>
               </div>
@@ -515,15 +514,15 @@ export default function CoupleSpaceView() {
                     key={card.id}
                     draggable
                     onDragStart={(e) => handleDragStart(e, card.id)}
-                    className="p-3.5 rounded-xl bg-[var(--bg-base)] border border-emerald-500/25 shadow-sm hover:border-emerald-500/60 transition-all cursor-grab active:cursor-grabbing group space-y-2"
+                    className="p-3.5 rounded-2xl bg-[var(--bg-base)] border border-emerald-500/25 hover:border-emerald-500/60 transition-all cursor-grab active:cursor-grabbing group space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-bold text-[var(--text-primary)] leading-snug">
+                      <p className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
                         {card.title}
                       </p>
                       <button
                         onClick={() => deleteDateKanbanCard(card.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-neutral-400 hover:text-red-500 rounded transition-opacity"
+                        className="opacity-0 group-hover:opacity-100 p-1 text-gray-500 hover:text-red-500 rounded-lg transition-opacity"
                         title="Eliminar"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -531,13 +530,13 @@ export default function CoupleSpaceView() {
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
+                      <span className="text-[10px] font-semibold text-emerald-500 flex items-center gap-1">
                         <Calendar className="w-3 h-3" />
                         {card.date || 'Confirmada'}
                       </span>
                       <button
                         onClick={() => moveDateKanbanCard(card.id, 'ideas')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 font-bold text-[10px] hover:text-[var(--text-primary)] transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg shadow-sm bg-neutral-200 dark:bg-neutral-800 text-gray-500 font-semibold text-[10px] hover:text-[var(--text-primary)] transition-colors"
                         title="Regresar a Ideas"
                       >
                         <MoveLeft className="w-3 h-3" /> A Ideas
@@ -547,7 +546,7 @@ export default function CoupleSpaceView() {
                 ))}
 
                 {plannedList.length === 0 && (
-                  <div className="p-4 text-center text-xs text-neutral-400 border border-dashed border-[var(--border-subtle)] rounded-xl">
+                  <div className="p-4 text-center text-xs text-gray-500 border border-dashed border-[var(--border-subtle)] rounded-xl">
                     Arrastra citas planeadas aquí
                   </div>
                 )}
@@ -559,7 +558,6 @@ export default function CoupleSpaceView() {
               <form onSubmit={handleAddPlanned} className="pt-2 flex gap-2">
                 <input
                   type="text"
-                  autoFocus
                   placeholder="Nueva cita planeada (ej. Sábado 8pm...)"
                   value={newPlannedText}
                   onChange={(e) => setNewPlannedText(e.target.value)}
@@ -567,14 +565,14 @@ export default function CoupleSpaceView() {
                 />
                 <button
                   type="submit"
-                  className="px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs"
+                  className="px-3 py-2 rounded-xl shadow-sm bg-emerald-600 text-white font-semibold text-xs"
                 >
                   Ok
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsAddingPlanned(false)}
-                  className="px-2 py-2 text-neutral-400 text-xs"
+                  className="px-2 py-2 text-gray-500 text-xs"
                 >
                   X
                 </button>
@@ -585,7 +583,7 @@ export default function CoupleSpaceView() {
                   triggerHaptic(20);
                   setIsAddingPlanned(true);
                 }}
-                className="w-full py-2.5 rounded-xl border border-dashed border-[var(--border-subtle)] text-neutral-400 hover:text-[var(--text-primary)] hover:border-emerald-500 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-xl shadow-sm border border-dashed border-[var(--border-subtle)] text-gray-500 hover:text-[var(--text-primary)] hover:border-emerald-500 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Agregar Cita Planeada
               </button>
@@ -602,28 +600,28 @@ export default function CoupleSpaceView() {
           <div className="flex items-center gap-2">
             <CheckSquare className="w-5 h-5 text-[#d62725]" />
             <div>
-              <h2 className="text-base font-bold text-[var(--text-primary)]">
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">
                 Sección C: Metas a Largo Plazo
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-gray-500">
                 Checklist compartido de grandes proyectos de vida juntos
               </p>
             </div>
           </div>
-          <span className="text-xs font-bold text-neutral-400">
+          <span className="text-xs font-semibold text-gray-500">
             {coupleLongTermGoals.filter((g) => g.completed).length} / {coupleLongTermGoals.length} logradas
           </span>
         </div>
 
         {/* Checklist Container */}
-        <div className="p-4 rounded-[var(--radius-card)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-3">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] space-y-3">
           <div className="space-y-2">
             {coupleLongTermGoals.length === 0 && (
               <div className="py-6 px-4 text-center space-y-1">
-                <p className="text-xs font-bold text-[var(--text-primary)]">
+                <p className="text-xs font-semibold text-[var(--text-primary)]">
                   Sin metas compartidas aún
                 </p>
-                <p className="text-[11px] text-neutral-400">
+                <p className="text-[11px] text-gray-500">
                   Agreguen su primer gran proyecto o sueño conjunto aquí abajo.
                 </p>
               </div>
@@ -634,7 +632,7 @@ export default function CoupleSpaceView() {
                 onClick={() => toggleCoupleLongTermGoal(goal.id)}
                 className={`p-3.5 rounded-xl border transition-all flex items-center gap-3 cursor-pointer touch-target-lg ${
                   goal.completed
-                    ? 'bg-emerald-500/10 border-emerald-500/25 text-neutral-400 dark:text-neutral-500'
+                    ? 'bg-emerald-500/10 border-emerald-500/25 text-gray-500'
                     : 'bg-[var(--bg-base)] border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[#d62725]/40'
                 }`}
               >
@@ -645,20 +643,20 @@ export default function CoupleSpaceView() {
                   {goal.completed ? (
                     <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-500/20" />
                   ) : (
-                    <Circle className="w-5 h-5 text-neutral-400" />
+                    <Circle className="w-5 h-5 text-gray-500" />
                   )}
                 </button>
 
                 <div className="flex-1 min-w-0">
                   <p
-                    className={`text-xs font-bold truncate ${
+                    className={`text-xs font-semibold truncate ${
                       goal.completed ? 'line-through opacity-70' : ''
                     }`}
                   >
                     {goal.title}
                   </p>
                   {goal.category && (
-                    <span className="text-[10px] text-neutral-400 font-medium">
+                    <span className="text-[10px] text-gray-500 font-medium">
                       {goal.category}
                     </span>
                   )}
@@ -674,11 +672,11 @@ export default function CoupleSpaceView() {
               placeholder="Nueva meta a largo plazo para ambos..."
               value={newGoalText}
               onChange={(e) => setNewGoalText(e.target.value)}
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] placeholder-neutral-500 focus:outline-none focus:border-[#d62725]"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] placeholder-gray-400 focus:outline-none focus:border-[#d62725]"
             />
             <button
               type="submit"
-              className="px-4 py-2.5 rounded-xl bg-[#d62725] hover:bg-[#b51f1d] text-white font-bold text-xs shadow-md transition-all active:scale-95 flex items-center gap-1.5 shrink-0"
+              className="px-4 py-2.5 rounded-xl bg-[#d62725] hover:bg-[#b51f1d] text-white font-semibold text-xs shadow-sm transition-all active:scale-95 flex items-center gap-1.5 shrink-0"
             >
               <Plus className="w-4 h-4" /> Agregar Meta
             </button>

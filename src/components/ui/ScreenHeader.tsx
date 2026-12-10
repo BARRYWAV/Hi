@@ -31,19 +31,19 @@ export default function ScreenHeader({
             type="button"
             onClick={onBack}
             aria-label="Volver"
-            className="w-8 h-8 -ml-1 flex items-center justify-center text-[var(--mk-muted)] hover:text-[var(--mk-ink)] active:scale-90 transition-all"
+            className="w-8 h-8 -ml-1 rounded-xl flex items-center justify-center text-gray-500 hover:text-[var(--mk-ink)] active:scale-95 transition-all"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
         )}
         {Icon && <Icon className="w-5 h-5 text-[color:var(--accent-warm)] shrink-0" strokeWidth={2} />}
-        <h1 className="text-[19px] font-extrabold tracking-tight text-[var(--mk-ink)] truncate">{title}</h1>
+        <h1 className="text-[19px] font-semibold tracking-tight text-[var(--mk-ink)] truncate">{title}</h1>
       </div>
       <div className="flex items-center gap-2.5">
         {children}
         {onAdd && (
-          <button id={addId} type="button" onClick={onAdd} aria-label={addLabel} title={addLabel} className="mk-fab">
-            <Plus className="w-5 h-5" strokeWidth={2.8} />
+          <button id={addId} type="button" onClick={onAdd} aria-label={addLabel} title={addLabel} className="mk-fab rounded-xl shadow-sm">
+            <Plus className="w-5 h-5" strokeWidth={2.5} />
           </button>
         )}
       </div>

@@ -210,10 +210,10 @@ export default function QuickCaptureSheet() {
       <div className="flex items-center justify-between px-4 pb-2 pt-3 border-b border-black/5 dark:border-white/10 shrink-0">
         <div className="flex items-center gap-2">
           <span
-            className="w-2.5 h-2.5 rounded-full shadow-[0_0_8px_var(--accent-warm)] transition-colors duration-300"
+            className="w-2.5 h-2.5 rounded-full transition-colors duration-300"
             style={{ backgroundColor: 'var(--accent-warm)' }}
           />
-          <h2 className="text-sm font-extrabold text-[var(--mk-ink)] dark:text-white tracking-tight">
+          <h2 className="text-sm font-semibold text-[var(--mk-ink)] dark:text-white tracking-tight">
             {captureSheetScoped
               ? activeTab === 'finances'
                 ? captureFinanceMode === 'loans'
@@ -231,7 +231,7 @@ export default function QuickCaptureSheet() {
         <button
           onClick={closeCaptureSheet}
           aria-label="Cerrar"
-          className="w-7 h-7 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 active:scale-90 flex items-center justify-center text-neutral-500 hover:text-[var(--mk-ink)] dark:hover:text-white transition-all"
+          className="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 active:scale-90 flex items-center justify-center text-gray-500 hover:text-[var(--mk-ink)] dark:hover:text-white shadow-sm transition-all"
         >
           <X className="w-4 h-4 stroke-[2.5]" />
         </button>
@@ -264,7 +264,7 @@ export default function QuickCaptureSheet() {
         {activeTab === 'habits' && (
           <div className="space-y-2.5">
             {/* Digestión & Baño compacta */}
-            <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 flex items-center justify-between shadow-sm">
+            <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <button
                   id="btn-poop"
@@ -273,16 +273,16 @@ export default function QuickCaptureSheet() {
                     triggerHaptic(30);
                     incrementPoop();
                   }}
-                  className="w-12 h-12 rounded-full bg-gradient-to-b from-black/[0.06] to-black/[0.12] dark:from-white/10 dark:to-white/5 border-2 border-[color:var(--accent-warm)]/40 flex items-center justify-center shadow-md active:scale-90 hover:scale-105 transition-all shrink-0"
+                  className="w-12 h-12 rounded-xl bg-black/[0.04] dark:bg-white/10 border border-[color:var(--accent-warm)]/40 flex items-center justify-center shadow-sm active:scale-90 hover:scale-105 transition-all shrink-0"
                   title="Toca para registrar"
                 >
                   <Toilet className="w-6 h-6 text-[color:var(--accent-warm)]" strokeWidth={1.9} />
                 </button>
                 <div>
-                  <span className="text-xs font-bold text-[var(--mk-ink)] dark:text-white block">
+                  <span className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white block">
                     Digestión & Baño
                   </span>
-                  <span className="text-[11px] font-extrabold text-[color:var(--accent-warm)]">
+                  <span className="text-[11px] font-semibold text-[color:var(--accent-warm)]">
                     Hoy: {todayHabit.poopCount} {todayHabit.poopCount === 1 ? 'vez' : 'veces'}
                   </span>
                 </div>
@@ -293,24 +293,24 @@ export default function QuickCaptureSheet() {
                   triggerHaptic(30);
                   incrementPoop();
                 }}
-                className="px-3 py-1.5 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] text-[11px] font-extrabold shadow-sm active:scale-95 transition-all"
+                className="px-3 py-1.5 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] text-[11px] font-semibold shadow-sm active:scale-95 transition-all"
               >
                 +1
               </button>
             </div>
 
             {/* Hidratación */}
-            <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 shadow-sm space-y-2">
+            <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <Droplets className="w-4 h-4 text-sky-500" />
-                  <span className="text-xs font-bold text-[var(--mk-ink)] dark:text-white">
+                  <span className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white">
                     Hidratación
                   </span>
                 </div>
-                <span className="text-xs font-extrabold text-sky-500">
+                <span className="text-xs font-semibold text-sky-500">
                   {todayHabit.waterMl} ml{' '}
-                  <span className="text-[10px] text-neutral-400 font-normal">
+                  <span className="text-[10px] text-gray-500 font-normal">
                     ({(todayHabit.waterMl / 1000).toFixed(1)} L)
                   </span>
                 </span>
@@ -339,7 +339,7 @@ export default function QuickCaptureSheet() {
                       triggerHaptic(20);
                       addWater(chip.ml);
                     }}
-                    className="py-2 px-1 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/40 text-sky-600 dark:text-sky-300 text-[11px] font-extrabold hover:scale-105 active:scale-95 transition-all text-center shadow-sm"
+                    className="py-2 px-1 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/40 text-sky-600 dark:text-sky-300 text-[11px] font-semibold hover:scale-105 active:scale-95 transition-all text-center shadow-sm"
                   >
                     {chip.label}
                   </button>
@@ -348,17 +348,17 @@ export default function QuickCaptureSheet() {
             </div>
 
             {/* Love & Conexión */}
-            <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-rose-500/30 shadow-sm flex items-center justify-between">
+            <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-rose-500/30 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-rose-500/15 flex items-center justify-center border border-rose-500/30 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/30 shrink-0">
                   <Heart className="w-4 h-4 text-rose-500 fill-rose-500 animate-pulse" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[var(--mk-ink)] dark:text-white leading-tight">
+                  <h4 className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white leading-tight">
                     Love & Conexión
                   </h4>
-                  <p className="text-[10px] text-neutral-400 mt-0.5">
-                    Registros hoy: <span className="font-bold text-rose-500">{todayHabit.loveCount}</span>
+                  <p className="text-[10px] text-gray-500 mt-0.5">
+                    Registros hoy: <span className="font-semibold text-rose-500">{todayHabit.loveCount}</span>
                   </p>
                 </div>
               </div>
@@ -376,7 +376,7 @@ export default function QuickCaptureSheet() {
                     colors: ['#e0458b', '#d62725', '#f67f00', '#2f8fdc'],
                   });
                 }}
-                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:opacity-95 text-white font-extrabold text-[11px] shadow-md active:scale-95 transition-all flex items-center gap-1"
+                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:opacity-95 text-white font-semibold text-[11px] shadow-sm active:scale-95 transition-all flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[3]" /> Registrar
               </button>
@@ -430,16 +430,16 @@ export default function QuickCaptureSheet() {
                 />
 
                 {/* Display de Monto Compacto */}
-                <div className="py-1.5 px-3 rounded-xl bg-black/[0.03] dark:bg-black/50 border border-black/8 dark:border-white/10 text-center shadow-inner shrink-0">
-                  <div className="text-2xl font-black tracking-tight text-[var(--mk-ink)] dark:text-white leading-none">
+                <div className="py-1.5 px-3 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-center shrink-0">
+                  <div className="text-2xl font-semibold tracking-tight text-[var(--mk-ink)] dark:text-white leading-none">
                     ${amountStr || '0'}
-                    <span className="text-[10px] text-neutral-400 font-bold ml-1 align-baseline">MXN</span>
+                    <span className="text-[10px] text-gray-500 font-semibold ml-1 align-baseline">MXN</span>
                   </div>
                 </div>
 
                 {/* Selector de cuenta: Efectivo + bancos que el usuario haya agregado */}
                 {banks.length === 0 ? (
-                  <div className="h-8 px-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-bold text-[var(--mk-ink)]">
+                  <div className="h-8 px-3 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[var(--mk-ink)]">
                     <Banknote className="w-3.5 h-3.5 text-[color:var(--accent-warm)]" /> Efectivo
                   </div>
                 ) : banks.length <= 2 ? (
@@ -467,10 +467,10 @@ export default function QuickCaptureSheet() {
                             triggerHaptic(15);
                             setSelectedAccount(b.id);
                           }}
-                          className={`h-8 px-3 rounded-full shrink-0 flex items-center gap-1.5 text-[11px] font-bold border transition-all ${
+                          className={`h-8 px-3 rounded-xl shadow-sm shrink-0 flex items-center gap-1.5 text-[11px] font-semibold border transition-all ${
                             on
                               ? 'bg-[var(--accent-warm)] text-[color:var(--on-accent)] border-transparent'
-                              : 'bg-black/[0.03] dark:bg-white/[0.04] border-black/8 dark:border-white/10 text-[var(--mk-ink)]'
+                              : 'bg-white dark:bg-[#1C1C1E] border-black/8 dark:border-white/10 text-[var(--mk-ink)]'
                           }`}
                         >
                           {b.id === 'Efectivo' ? (
@@ -491,7 +491,7 @@ export default function QuickCaptureSheet() {
                   value={concept}
                   onChange={(e) => setConcept(e.target.value)}
                   placeholder="Concepto (ej. Despensa, Farmacia, Café)"
-                  className="w-full h-8 px-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white placeholder-neutral-400 focus:outline-none focus:border-[var(--accent-warm)] shrink-0"
+                  className="w-full h-8 px-3 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white placeholder-gray-400 focus:outline-none focus:border-[var(--accent-warm)] shrink-0"
                 />
 
                 {/* Teclado numérico compacto */}
@@ -501,9 +501,9 @@ export default function QuickCaptureSheet() {
                       key={key}
                       type="button"
                       onClick={() => handleKeypadPress(key)}
-                      className="h-8 rounded-xl bg-black/[0.03] dark:bg-white/[0.08] hover:bg-black/[0.07] dark:hover:bg-white/[0.14] active:scale-90 text-sm font-bold text-[var(--mk-ink)] dark:text-white flex items-center justify-center transition-all border border-black/5 dark:border-white/10 shadow-xs"
+                      className="h-8 rounded-xl bg-white dark:bg-[#1C1C1E] hover:bg-black/[0.04] dark:hover:bg-white/[0.12] active:scale-90 text-sm font-semibold text-[var(--mk-ink)] dark:text-white flex items-center justify-center transition-all border border-black/5 dark:border-white/10 shadow-sm"
                     >
-                      {key === 'backspace' ? <Delete className="w-3.5 h-3.5 text-neutral-500" /> : key}
+                      {key === 'backspace' ? <Delete className="w-3.5 h-3.5 text-gray-500" /> : key}
                     </button>
                   ))}
                 </div>
@@ -513,7 +513,7 @@ export default function QuickCaptureSheet() {
                   type="button"
                   onClick={handleSaveTransaction}
                   disabled={!amountStr || parseFloat(amountStr) <= 0}
-                  className="w-full h-9 rounded-xl bg-[var(--accent-warm)] hover:opacity-95 text-[color:var(--on-accent)] font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 shadow-md shrink-0"
+                  className="w-full h-9 rounded-xl bg-[var(--accent-warm)] hover:opacity-95 text-[color:var(--on-accent)] font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0"
                 >
                   <Check className="w-3.5 h-3.5 stroke-[3]" /> Registrar{' '}
                   {txType === 'EXPENSE' ? 'Gasto' : 'Ingreso'}
@@ -540,7 +540,7 @@ export default function QuickCaptureSheet() {
                   <div className="space-y-2.5 flex-1 flex flex-col justify-between">
                     <div className="space-y-2">
                       <div>
-                        <label className="text-[10px] font-extrabold text-neutral-400 mb-1 block uppercase tracking-wider">
+                        <label className="text-[10px] font-semibold text-gray-500 mb-1 block uppercase tracking-wider">
                           Nombre del contacto
                         </label>
                         <input
@@ -548,11 +548,11 @@ export default function QuickCaptureSheet() {
                           value={loanContact}
                           onChange={(e) => setLoanContact(e.target.value)}
                           placeholder="ej. Carlos Martínez"
-                          className="w-full h-9 px-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
+                          className="w-full h-9 px-3 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-extrabold text-neutral-400 mb-1 block uppercase tracking-wider">
+                        <label className="text-[10px] font-semibold text-gray-500 mb-1 block uppercase tracking-wider">
                           Monto total ($ MXN)
                         </label>
                         <input
@@ -561,11 +561,11 @@ export default function QuickCaptureSheet() {
                           value={loanAmountStr}
                           onChange={(e) => setLoanAmountStr(e.target.value)}
                           placeholder="1500"
-                          className="w-full h-9 px-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
+                          className="w-full h-9 px-3 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-extrabold text-neutral-400 mb-1 block uppercase tracking-wider">
+                        <label className="text-[10px] font-semibold text-gray-500 mb-1 block uppercase tracking-wider">
                           Fecha límite de pago
                         </label>
                         <input
@@ -573,7 +573,7 @@ export default function QuickCaptureSheet() {
                           value={loanDueDate}
                           min={isoDateInDays(0)}
                           onChange={(e) => setLoanDueDate(e.target.value)}
-                          className="w-full h-9 px-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
+                          className="w-full h-9 px-3 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
                         />
                       </div>
                       <div className="pt-1">
@@ -595,7 +595,7 @@ export default function QuickCaptureSheet() {
                     <button
                       type="button"
                       onClick={handleCreateLoan}
-                      className="w-full h-11 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-extrabold text-xs shadow-md active:scale-[0.99] transition-all"
+                      className="w-full h-11 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-semibold text-xs shadow-sm active:scale-[0.99] transition-all"
                     >
                       Crear Préstamo
                     </button>
@@ -603,12 +603,12 @@ export default function QuickCaptureSheet() {
                 ) : (
                   <div className="space-y-2.5 flex-1 flex flex-col justify-between">
                     <div>
-                      <label className="text-[10px] font-extrabold text-neutral-400 mb-1 block uppercase tracking-wider">
+                      <label className="text-[10px] font-semibold text-gray-500 mb-1 block uppercase tracking-wider">
                         Selecciona deuda activa
                       </label>
                       <div className="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar">
                         {userDebts.filter((d) => d.status === 'ACTIVE').length === 0 ? (
-                          <p className="text-xs text-neutral-400 text-center py-4">
+                          <p className="text-xs text-gray-500 text-center py-4">
                             No tienes deudas activas registradas.
                           </p>
                         ) : (
@@ -618,25 +618,25 @@ export default function QuickCaptureSheet() {
                               <div
                                 key={debt.id}
                                 onClick={() => setSelectedDebtId(debt.id)}
-                                className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
+                                className={`p-2.5 rounded-2xl border cursor-pointer transition-all ${
                                   selectedDebtId === debt.id
                                     ? 'bg-[var(--accent-warm)]/15 border-[var(--accent-warm)]'
-                                    : 'bg-black/[0.03] dark:bg-white/[0.04] border-black/8 dark:border-white/10'
+                                    : 'bg-white dark:bg-[#1C1C1E] border-black/8 dark:border-white/10'
                                 }`}
                               >
                                 <div className="flex justify-between text-xs">
-                                  <span className="font-extrabold text-[var(--mk-ink)] dark:text-white">
+                                  <span className="font-semibold text-[var(--mk-ink)] dark:text-white">
                                     {debt.contactName}
                                   </span>
                                   <span
-                                    className={`font-bold ${
+                                    className={`font-semibold ${
                                       debt.type === 'THEY_OWE' ? 'text-emerald-500' : 'text-rose-500'
                                     }`}
                                   >
                                     {debt.type === 'THEY_OWE' ? 'Te debe' : 'Debes'}
                                   </span>
                                 </div>
-                                <div className="flex justify-between text-[11px] text-neutral-400 mt-0.5">
+                                <div className="flex justify-between text-[11px] text-gray-500 mt-0.5">
                                   <span>Pagado: ${debt.paidAmount}</span>
                                   <span>Pendiente: ${debt.totalAmount - debt.paidAmount}</span>
                                 </div>
@@ -648,7 +648,7 @@ export default function QuickCaptureSheet() {
 
                     {selectedDebtId && (
                       <div className="space-y-2 pt-1 border-t border-black/8 dark:border-white/10">
-                        <label className="text-[10px] font-extrabold text-neutral-400 block uppercase tracking-wider">
+                        <label className="text-[10px] font-semibold text-gray-500 block uppercase tracking-wider">
                           Monto a abonar ($ MXN)
                         </label>
                         <input
@@ -657,12 +657,12 @@ export default function QuickCaptureSheet() {
                           value={payAmountStr}
                           onChange={(e) => setPayAmountStr(e.target.value)}
                           placeholder="ej. 500"
-                          className="w-full h-9 px-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
+                          className="w-full h-9 px-3 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white"
                         />
                         <button
                           type="button"
                           onClick={handlePayLoan}
-                          className="w-full h-11 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-extrabold text-xs shadow-md active:scale-[0.99] transition-all"
+                          className="w-full h-11 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-semibold text-xs shadow-sm active:scale-[0.99] transition-all"
                         >
                           Registrar Abono
                         </button>
@@ -681,14 +681,14 @@ export default function QuickCaptureSheet() {
         {activeTab === 'nutrition' && (
           <div className="flex-1 flex flex-col justify-between py-1 space-y-3">
             {/* Banner IA */}
-            <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 shadow-sm">
+            <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10">
               <div className="flex items-center gap-1.5 mb-1">
                 <Sparkles className="w-4 h-4 text-[color:var(--accent-warm)]" />
-                <h4 className="text-xs font-extrabold text-[var(--mk-ink)] dark:text-white">
+                <h4 className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white">
                   Estimación Nutricional Inteligente
                 </h4>
               </div>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug">
+              <p className="text-[11px] text-gray-500 leading-snug">
                 Escribe en lenguaje natural lo que comiste y el sistema calculará calorías y macronutrientes al instante.
               </p>
             </div>
@@ -700,7 +700,7 @@ export default function QuickCaptureSheet() {
                 value={nutritionPrompt}
                 onChange={(e) => setNutritionPrompt(e.target.value)}
                 placeholder="ej. 'Comí 2 rebanadas de pizza con queso y un vaso de agua mineral'"
-                className="w-full p-3 pr-12 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white placeholder-neutral-400 focus:outline-none focus:border-[var(--accent-warm)] resize-none"
+                className="w-full p-3 pr-12 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 text-xs text-[var(--mk-ink)] dark:text-white placeholder-gray-400 focus:outline-none focus:border-[var(--accent-warm)] resize-none"
               />
               <button
                 type="button"
@@ -729,7 +729,7 @@ export default function QuickCaptureSheet() {
                     setNutritionPrompt(sug.text);
                     handleAnalyzeNutrition(sug.text);
                   }}
-                  className="px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/6 dark:border-white/10 text-[10px] font-bold text-neutral-600 dark:text-neutral-300 shrink-0 active:scale-95 transition-all inline-flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#1C1C1E] border border-black/6 dark:border-white/10 text-[10px] font-semibold text-gray-500 shrink-0 shadow-sm active:scale-95 transition-all inline-flex items-center gap-1"
                 >
                   <sug.icon className="w-3 h-3 text-[color:var(--accent-warm)]" />
                   {sug.label}
@@ -741,7 +741,7 @@ export default function QuickCaptureSheet() {
               type="button"
               onClick={() => handleAnalyzeNutrition()}
               disabled={!nutritionPrompt.trim() || isAnalyzing}
-              className="w-full h-11 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-extrabold text-xs disabled:opacity-40 transition-all flex items-center justify-center gap-2 shadow-md active:scale-[0.99]"
+              className="w-full h-11 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-semibold text-xs disabled:opacity-40 transition-all flex items-center justify-center gap-2 shadow-sm active:scale-[0.99]"
             >
               {isAnalyzing ? (
                 <>
@@ -757,31 +757,31 @@ export default function QuickCaptureSheet() {
 
             {/* Desglose de resultados */}
             {nutritionResult && (
-              <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/8 dark:border-white/10 space-y-2.5 animate-sheet-up">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/8 dark:border-white/10 space-y-2.5 animate-sheet-up">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-neutral-500 dark:text-neutral-300">
+                  <span className="text-xs font-semibold text-gray-500">
                     Estimación Total
                   </span>
-                  <span className="text-xl font-black text-[color:var(--accent-warm)]">
+                  <span className="text-xl font-semibold text-[color:var(--accent-warm)]">
                     {nutritionResult.calories} kcal
                   </span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="p-2 rounded-xl bg-black/[0.03] dark:bg-black/40 border border-black/6 dark:border-white/10">
-                    <span className="text-[9px] text-neutral-400 block font-extrabold uppercase">Proteína</span>
-                    <span className="text-xs font-black text-[var(--mk-ink)] dark:text-white">
+                  <div className="p-2 rounded-xl bg-[#F2F2F7] dark:bg-black/40 border border-black/6 dark:border-white/10">
+                    <span className="text-[9px] text-gray-500 block font-semibold uppercase">Proteína</span>
+                    <span className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white">
                       {nutritionResult.protein}g
                     </span>
                   </div>
-                  <div className="p-2 rounded-xl bg-black/[0.03] dark:bg-black/40 border border-black/6 dark:border-white/10">
-                    <span className="text-[9px] text-neutral-400 block font-extrabold uppercase">Carbos</span>
-                    <span className="text-xs font-black text-[var(--mk-ink)] dark:text-white">
+                  <div className="p-2 rounded-xl bg-[#F2F2F7] dark:bg-black/40 border border-black/6 dark:border-white/10">
+                    <span className="text-[9px] text-gray-500 block font-semibold uppercase">Carbos</span>
+                    <span className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white">
                       {nutritionResult.carbs}g
                     </span>
                   </div>
-                  <div className="p-2 rounded-xl bg-black/[0.03] dark:bg-black/40 border border-black/6 dark:border-white/10">
-                    <span className="text-[9px] text-neutral-400 block font-extrabold uppercase">Grasas</span>
-                    <span className="text-xs font-black text-[var(--mk-ink)] dark:text-white">
+                  <div className="p-2 rounded-xl bg-[#F2F2F7] dark:bg-black/40 border border-black/6 dark:border-white/10">
+                    <span className="text-[9px] text-gray-500 block font-semibold uppercase">Grasas</span>
+                    <span className="text-xs font-semibold text-[var(--mk-ink)] dark:text-white">
                       {nutritionResult.fat}g
                     </span>
                   </div>
@@ -793,7 +793,7 @@ export default function QuickCaptureSheet() {
                     addCalories(nutritionResult.calories);
                     closeCaptureSheet();
                   }}
-                  className="w-full h-10 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] text-xs font-extrabold shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                  className="w-full h-10 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] text-xs font-semibold shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5"
                 >
                   <Check className="w-4 h-4 stroke-[3]" /> Confirmar en Métrica Diaria
                 </button>

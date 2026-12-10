@@ -43,10 +43,10 @@ export default function ThemeToggle({
           }
         }}
         aria-label="Modo Día"
-        className={`w-5 h-5 rounded-full flex items-center justify-center transition-all ${
+        className={`w-5 h-5 rounded-lg flex items-center justify-center transition-all ${
           isLight
             ? 'text-[#d62725] scale-105'
-            : 'text-[var(--mk-muted)] opacity-55 hover:opacity-90'
+            : 'text-gray-500 opacity-55 hover:opacity-90'
         }`}
       >
         <Sun className="w-3.5 h-3.5" strokeWidth={2.4} />
@@ -74,10 +74,10 @@ export default function ThemeToggle({
           }
         }}
         aria-label="Modo Noche"
-        className={`w-5 h-5 rounded-full flex items-center justify-center transition-all ${
+        className={`w-5 h-5 rounded-lg flex items-center justify-center transition-all ${
           isDark
             ? 'text-[#fcbf48] scale-105'
-            : 'text-[var(--mk-muted)] opacity-55 hover:opacity-90'
+            : 'text-gray-500 opacity-55 hover:opacity-90'
         }`}
       >
         <Moon className="w-3.5 h-3.5" strokeWidth={2.4} />
@@ -88,9 +88,9 @@ export default function ThemeToggle({
   if (variant === 'expanded') {
     return (
       <div
-        className={`inline-flex w-fit items-center justify-between gap-2.5 pl-3 pr-1.5 py-1 rounded-[var(--radius-card)] flat-card ${className}`}
+        className={`inline-flex w-fit items-center justify-between gap-2.5 pl-3 pr-1.5 py-1 rounded-2xl bg-white dark:bg-[#1C1C1E] flat-card ${className}`}
       >
-        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--text-secondary)]">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
           {isLight ? 'Día' : 'Noche'}
         </span>
         {control}

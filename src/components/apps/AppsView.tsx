@@ -54,7 +54,7 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
         <div className="flex items-center justify-between pt-1">
           <button
             onClick={handleBackToGrid}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-bold text-neutral-400 hover:text-[var(--text-primary)] transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] text-xs font-semibold text-gray-500 hover:text-[var(--text-primary)] shadow-sm transition-all active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" /> Volver a Apps
           </button>
@@ -73,7 +73,7 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
     );
   }
 
-  // Vista principal: Bento Mosaico con Liquid Glass (.mk-card .mk-select-card) e iconos de Lucide
+  // Vista principal: Bento Mosaico con tarjetas blancas de iOS (rounded-2xl) e iconos de Lucide
   return (
     <div className="space-y-3.5 pb-24 max-w-xl mx-auto pt-16 sm:pt-20 mt-4">
       {/* ========================================================= */}
@@ -86,13 +86,9 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
         aria-label="Finanzas"
         onClick={() => handleOpenApp('finances')}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleOpenApp('finances')}
-        className="mk-card mk-select-card p-6 sm:p-8 flex items-center justify-center cursor-pointer min-h-[130px] sm:min-h-[150px] group relative overflow-hidden"
+        className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 sm:p-8 flex items-center justify-center cursor-pointer min-h-[130px] sm:min-h-[150px] group relative overflow-hidden"
         title="Finanzas"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-white/30 dark:bg-white/10 blur-2xl"
-        />
         <Banknote
           className="mk-select-fg w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-300 group-hover:scale-110"
           strokeWidth={1.8}
@@ -111,13 +107,9 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
           aria-label="Comidas y Súper"
           onClick={() => handleOpenApp('meals')}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleOpenApp('meals')}
-          className="mk-card mk-select-card p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
+          className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
           title="Comidas y Súper"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full bg-white/25 dark:bg-white/10 blur-2xl"
-          />
           <UtensilsCrossed
             className="mk-select-fg w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110"
             strokeWidth={1.8}
@@ -132,13 +124,9 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
           aria-label="Ejercicio y Rutinas"
           onClick={() => handleOpenApp('workout')}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleOpenApp('workout')}
-          className="mk-card mk-select-card p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
+          className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
           title="Ejercicio y Rutinas"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full bg-white/25 dark:bg-white/10 blur-2xl"
-          />
           <Dumbbell
             className="mk-select-fg w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110"
             strokeWidth={1.8}
@@ -153,13 +141,9 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
           aria-label="Hobbies"
           onClick={() => handleOpenApp('hobbies')}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleOpenApp('hobbies')}
-          className="mk-card mk-select-card p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
+          className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
           title="Hobbies y Proyectos"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-white/25 dark:bg-white/10 blur-2xl"
-          />
           <Music
             className="mk-select-fg w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110"
             strokeWidth={1.8}
@@ -174,13 +158,9 @@ export default function AppsView({ initialApp = null }: AppsViewProps) {
           aria-label="Pareja - Nuestro Espacio"
           onClick={() => handleOpenApp('couple')}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleOpenApp('couple')}
-          className="mk-card mk-select-card p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
+          className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
           title="Nuestro Espacio de Pareja"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-white/25 dark:bg-white/10 blur-2xl"
-          />
           <HeartHandshake
             className="mk-select-fg w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110"
             strokeWidth={1.8}

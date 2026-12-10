@@ -27,9 +27,9 @@ export default function BiometricReauthScreen() {
   }, [run]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col items-center justify-center px-6 text-center">
+    <main className="min-h-screen bg-[#F2F2F7] dark:bg-black text-[var(--text-primary)] flex flex-col items-center justify-center px-6 text-center">
       {/* Logotipo Hi!: Fondo blanco con isotipo rojo */}
-      <div className="w-18 h-18 rounded-2xl bg-white shadow-lg flex items-center justify-center p-3 border border-black/10 mb-2">
+      <div className="w-18 h-18 rounded-2xl bg-white shadow-sm flex items-center justify-center p-3 border border-black/10 mb-2">
         <Image
           src="/logo-red.png"
           alt="Hi!"
@@ -39,29 +39,29 @@ export default function BiometricReauthScreen() {
           className="w-full h-full object-contain"
         />
       </div>
-      <h1 className="mt-4 text-xl font-black tracking-tight">
+      <h1 className="mt-4 text-xl font-semibold tracking-tight">
         Hola{authUser ? `, ${authUser.displayName}` : ''}
       </h1>
-      <p className="mt-1 text-sm text-[var(--text-secondary)]">Confirma con Face ID / Touch ID para continuar</p>
+      <p className="mt-1 text-sm text-gray-500">Confirma con Face ID / Touch ID para continuar</p>
 
       <button
         onClick={run}
         disabled={busy}
         aria-label="Verificar con biometría"
-        className="mt-8 w-20 h-20 rounded-full flex items-center justify-center fab-floating-solid"
+        className="mt-8 w-20 h-20 rounded-2xl shadow-sm flex items-center justify-center fab-floating-solid"
       >
         {busy ? <Loader2 className="w-8 h-8 animate-spin" /> : <Fingerprint className="w-8 h-8" />}
       </button>
 
       {error && (
-        <p role="alert" className="mt-4 text-xs font-bold text-[#d62725] dark:text-[color:var(--accent-warm)]">
+        <p role="alert" className="mt-4 text-xs font-semibold text-[#d62725] dark:text-[color:var(--accent-warm)]">
           {error}
         </p>
       )}
 
       <button
         onClick={() => setIsBiometricsPromptOpen(false)}
-        className="mt-8 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+        className="mt-8 text-xs font-semibold text-gray-500 hover:text-[var(--text-primary)]"
       >
         Usar correo y contraseña
       </button>

@@ -89,11 +89,11 @@ export function LiquidSegmentedControl<T extends string>({
         items={options.map((opt) => ({
           value: opt.id,
           label: (
-            <span className="inline-flex items-center justify-center gap-1.5 px-1.5 text-[11px] font-bold">
+            <span className="inline-flex items-center justify-center gap-1.5 px-1.5 text-[11px] font-semibold">
               {opt.icon && <span className="shrink-0 flex items-center">{opt.icon}</span>}
               <span className="truncate">{opt.label}</span>
               {opt.badge !== undefined && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-black/15 dark:bg-white/15">
+                <span className="px-1.5 py-0.2 rounded-md text-[9px] font-semibold bg-black/15 dark:bg-white/15">
                   {opt.badge}
                 </span>
               )}

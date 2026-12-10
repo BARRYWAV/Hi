@@ -32,11 +32,11 @@ export interface LiquidCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const CARD_VARIANT_CLASSES: Record<GlassVariant, string> = {
-  frosted: "lg-surface-frosted",
-  clear: "lg-surface-clear",
-  smoked: "lg-surface-smoked",
-  accent: "lg-surface-accent",
-  dome: "lg-surface-dome",
+  frosted: "lg-surface-frosted bg-white dark:bg-[#1C1C1E] rounded-2xl",
+  clear: "lg-surface-clear bg-white dark:bg-[#1C1C1E] rounded-2xl",
+  smoked: "lg-surface-smoked bg-[#1C1C1E] rounded-2xl",
+  accent: "lg-surface-accent rounded-2xl",
+  dome: "lg-surface-dome bg-white dark:bg-[#1C1C1E] rounded-2xl",
 };
 
 /**

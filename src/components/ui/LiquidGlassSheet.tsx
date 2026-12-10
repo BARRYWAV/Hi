@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FROSTED_GLASS_CONFIG,
@@ -21,11 +22,12 @@ interface LiquidGlassSheetProps {
   refraction?: number;
   chromAberration?: number;
   edgeHighlight?: number;
+  zIndex?: number;
 }
 
 /**
  * Capa 2: Liquid Glass Sheet (Calibrada con FROSTED_GLASS_CONFIG / SMOKED_GLASS_CONFIG).
- * Soporta Shared Element Transitions con framer-motion (<AnimatePresence> + <motion.div layoutId>).
+ * Usa React Portal en document.body para evitar deformaciones por transforms o scrolls de ancestros.
  */
 export default function LiquidGlassSheet({
   isOpen,
@@ -41,7 +43,14 @@ export default function LiquidGlassSheet({
   refraction = FROSTED_GLASS_CONFIG.refraction ?? 0.65,
   chromAberration = FROSTED_GLASS_CONFIG.chromAberration ?? 0.03,
   edgeHighlight = FROSTED_GLASS_CONFIG.edgeHighlight ?? 0.08,
+  zIndex = 50,
 }: LiquidGlassSheetProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     document.body.setAttribute('data-sheet-open', 'true');
@@ -52,8 +61,11 @@ export default function LiquidGlassSheet({
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.removeAttribute('data-sheet-open');
-      window.dispatchEvent(new CustomEvent('app-modal-change', { detail: { isOpen: false } }));
+      const openModals = document.querySelectorAll('[data-liquid-glass="true"]');
+      if (openModals.length <= 1) {
+        document.body.removeAttribute('data-sheet-open');
+        window.dispatchEvent(new CustomEvent('app-modal-change', { detail: { isOpen: false } }));
+      }
       window.removeEventListener('keydown', onKey);
     };
   }, [isOpen, onClose]);
@@ -69,21 +81,25 @@ export default function LiquidGlassSheet({
 
   const opticalVars = getOpticalGlassVars(sheetConfig);
 
-  return (
+  const content = (
     <AnimatePresence>
       {isOpen && (
         <div
+          role="presentation"
           data-center={isCenter ? 'true' : 'false'}
           data-fullheight={fullHeight ? 'true' : 'false'}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+          style={{ zIndex }}
+          className={`liquid-glass-modal-wrapper fixed inset-0 flex justify-center p-3 sm:p-6 overflow-y-auto ${
+            isCenter ? 'items-center' : 'items-end sm:items-center'
+          }`}
         >
           {/* Scrim óptico: refracción ambiental sin negro opaco */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="absolute inset-0 bg-slate-900/35 dark:bg-black/55 backdrop-blur-[6px] cursor-pointer"
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-[6px] cursor-pointer"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -91,16 +107,16 @@ export default function LiquidGlassSheet({
           {/* Isla flotante centrada con animación rápida y limpia */}
           <motion.div
             layoutId={layoutId}
-            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            initial={{ opacity: 0, scale: 0.92, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 10 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.94, y: 10 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-modal="true"
             data-liquid-glass="true"
             data-config={JSON.stringify(sheetConfig)}
             style={opticalVars}
-            className={`relative w-full ${maxWidth} liquid-glass-sheet bg-[var(--lg-frosted-bg)] backdrop-blur-3xl saturate-[190%] border border-[var(--mk-border)] shadow-[var(--mk-shadow)] z-10 flex flex-col overflow-hidden rounded-[28px] max-h-[82dvh] ${className}`}
+            className={`relative w-full ${maxWidth} liquid-glass-sheet bg-white/70 dark:bg-zinc-900/70 backdrop-blur-lg border border-white/20 shadow-xl z-10 flex flex-col overflow-hidden rounded-2xl max-h-[86dvh] my-auto ${className}`}
           >
             {children}
           </motion.div>
@@ -108,4 +124,7 @@ export default function LiquidGlassSheet({
       )}
     </AnimatePresence>
   );
+
+  if (!mounted) return null;
+  return createPortal(content, document.body);
 }

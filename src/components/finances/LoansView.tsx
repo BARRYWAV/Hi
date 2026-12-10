@@ -81,12 +81,11 @@ function PayRow({ debt, onDone }: { debt: Debt; onDone: () => void }) {
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && submit()}
-        autoFocus
       />
       <button
         type="button"
         onClick={submit}
-        className="mk-rect px-4 py-2 text-[11px] font-bold bg-[var(--accent-warm)] text-[color:var(--on-accent)] shrink-0"
+        className="rounded-xl shadow-sm px-4 py-2 text-[11px] font-semibold bg-[var(--accent-warm)] text-[color:var(--on-accent)] shrink-0"
       >
         Abonar
       </button>
@@ -116,31 +115,31 @@ function LoanCard({
       role="button"
       tabIndex={0}
       onClick={onToggle}
-      className={`mk-card mk-card-press p-3.5 space-y-3 cursor-pointer relative overflow-hidden ${
+      className={`mk-card mk-card-press bg-white dark:bg-[#1C1C1E] rounded-2xl p-3.5 space-y-3 cursor-pointer relative overflow-hidden ${
         timing.status === 'overdue' ? 'ring-1 ring-red-500/50' : ''
       }`}
     >
       {/* Encabezado: avatar + nombre + monto */}
       <div className="flex items-center gap-3">
         <div
-          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
             theyOwe ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' : 'bg-red-500/10 text-red-500'
           }`}
         >
           {theyOwe ? <ArrowDownLeft className="w-5 h-5" strokeWidth={2.4} /> : <ArrowUpRight className="w-5 h-5" strokeWidth={2.4} />}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-extrabold text-[var(--mk-ink)] truncate leading-tight">{debt.contactName}</p>
-          <p className="text-[10px] text-[var(--mk-muted)] truncate mt-0.5">
+          <p className="text-[13px] font-semibold text-[var(--mk-ink)] truncate leading-tight">{debt.contactName}</p>
+          <p className="text-[10px] text-gray-500 truncate mt-0.5">
             {debt.notes || (theyOwe ? 'Te debe' : 'Le debes')}
           </p>
         </div>
         <div className="text-right shrink-0">
-          <p className={`text-[15px] font-black tracking-tight leading-none ${theyOwe ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--mk-ink)]'}`}>
+          <p className={`text-[15px] font-semibold tracking-tight leading-none ${theyOwe ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--mk-ink)]'}`}>
             {money(pending)}
           </p>
           {debt.paidAmount > 0 && (
-            <p className="text-[9px] text-[var(--mk-muted)] mt-1">de {money(debt.totalAmount)}</p>
+            <p className="text-[9px] text-gray-500 mt-1">de {money(debt.totalAmount)}</p>
           )}
         </div>
       </div>
@@ -148,12 +147,12 @@ function LoanCard({
       {/* Barra de tiempo */}
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-bold text-[var(--mk-muted)] tabular-nums">{shortDate(debt.createdAt)}</span>
+          <span className="text-[9px] font-semibold text-gray-500 tabular-nums">{shortDate(debt.createdAt)}</span>
           <TimeBar timing={timing} />
-          <span className="text-[9px] font-bold text-[var(--mk-muted)] tabular-nums">{shortDate(due)}</span>
+          <span className="text-[9px] font-semibold text-gray-500 tabular-nums">{shortDate(due)}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${statusTone[timing.status]}`}>
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[9.5px] font-semibold ${statusTone[timing.status]}`}>
             {timing.status === 'overdue' || timing.status === 'due' ? (
               <AlertTriangle className="w-3 h-3" strokeWidth={2.6} />
             ) : (
@@ -161,21 +160,21 @@ function LoanCard({
             )}
             {timing.label}
           </span>
-          <span className="text-[9.5px] font-semibold text-[var(--mk-muted)]">Límite: {longDate(due)}</span>
+          <span className="text-[9.5px] font-semibold text-gray-500">Límite: {longDate(due)}</span>
         </div>
       </div>
 
       {/* Progreso de pago (si hay abonos) */}
       {debt.paidAmount > 0 && (
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-bold text-[var(--mk-muted)] w-10">Pagado</span>
+          <span className="text-[9px] font-semibold text-gray-500 w-10">Pagado</span>
           <div className="relative h-[6px] flex-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700"
               style={{ width: `${paidPct}%`, background: 'linear-gradient(90deg, #6ec6ff, #2f8fdc)' }}
             />
           </div>
-          <span className="text-[9px] font-bold text-sky-500 w-8 text-right">{Math.round(paidPct)}%</span>
+          <span className="text-[9px] font-semibold text-sky-500 w-8 text-right">{Math.round(paidPct)}%</span>
         </div>
       )}
 
@@ -186,7 +185,7 @@ function LoanCard({
           <button
             type="button"
             onClick={onSettle}
-            className="w-full h-9 rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 text-[11px] font-extrabold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all"
+            className="w-full h-9 rounded-xl shadow-sm bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all"
           >
             <Check className="w-3.5 h-3.5" strokeWidth={3} /> {theyOwe ? 'Marcar como cobrado' : 'Marcar como pagado'}
           </button>
@@ -218,7 +217,7 @@ export default function LoansView({ onBack }: { onBack: () => void }) {
   };
 
   const empty = (text: React.ReactNode) => (
-    <div className="mk-card p-4 text-center text-[11px] text-[var(--mk-muted)]">{text}</div>
+    <div className="mk-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-4 text-center text-[11px] text-gray-500">{text}</div>
   );
 
   return (
@@ -233,17 +232,17 @@ export default function LoansView({ onBack }: { onBack: () => void }) {
 
       {/* Resumen */}
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="mk-card p-3">
-          <span className="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        <div className="mk-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-3">
+          <span className="flex items-center gap-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             <ArrowDownLeft className="w-3 h-3" strokeWidth={2.6} /> Me deben
           </span>
-          <p className="text-[17px] font-black text-[var(--mk-ink)] mt-1 tracking-tight">{money(totalOwedToMe)}</p>
+          <p className="text-[17px] font-semibold text-[var(--mk-ink)] mt-1 tracking-tight">{money(totalOwedToMe)}</p>
         </div>
-        <div className="mk-card p-3">
-          <span className="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-red-500">
+        <div className="mk-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-3">
+          <span className="flex items-center gap-1 text-[9px] font-semibold uppercase tracking-wider text-red-500">
             <ArrowUpRight className="w-3 h-3" strokeWidth={2.6} /> Debo
           </span>
-          <p className="text-[17px] font-black text-[var(--mk-ink)] mt-1 tracking-tight">{money(totalIOwe)}</p>
+          <p className="text-[17px] font-semibold text-[var(--mk-ink)] mt-1 tracking-tight">{money(totalIOwe)}</p>
         </div>
       </div>
 

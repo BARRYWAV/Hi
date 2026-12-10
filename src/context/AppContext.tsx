@@ -193,7 +193,10 @@ interface AppContextType {
   hobbies: HobbyProject[];
   addHobbyProject: (hobby: { title: string; deadline: string; milestones: string[]; category?: string }) => void;
   toggleHobbyMilestone: (hobbyId: string, milestoneId: string) => void;
+  addHobbyMilestone: (hobbyId: string, title: string) => void;
   addPracticeTime: (hobbyId: string, minutes: number) => void;
+  addHobbyPhoto: (hobbyId: string, photoDataUrl: string) => void;
+  deleteHobbyPhoto: (hobbyId: string, photoIndex: number) => void;
   deleteHobbyProject: (id: string) => void;
   activePracticeHobby: HobbyProject | null;
   openPracticeTimer: (hobby: HobbyProject) => void;
@@ -207,6 +210,7 @@ interface AppContextType {
   // Estado Inicial Vacío / Reset & Carga de Demo
   resetToEmptyState: () => void;
   loadDemoData: () => void;
+  deleteAccountPermanently: () => void;
 }
 
 export type AppTab = 'home' | 'calendar' | 'meals' | 'finances' | 'workout' | 'lifestyle' | 'settings' | 'apps';
@@ -626,7 +630,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     : DEFAULT_USER;
 
-  const resetToEmptyState = () => {
+  const clearAllUserData = () => {
     try {
       localStorage.removeItem('sincro_habits');
       localStorage.removeItem('sincro_finances');
@@ -661,6 +665,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setDateKanban([]);
     setCoupleLongTermGoals([]);
     setHobbies([]);
+  };
+
+  const resetToEmptyState = () => {
+    clearAllUserData();
 
     const cleanSession: AuthUser = {
       id: 'me',
@@ -678,6 +686,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore
     }
+  };
+
+  const deleteAccountPermanently = () => {
+    const targetId = authUser?.id;
+    const targetEmail = authUser?.email;
+    try {
+      const accounts = readAccounts();
+      const remaining = accounts.filter(
+        (acc) => acc.id !== targetId && (!targetEmail || acc.email !== targetEmail)
+      );
+      writeAccounts(remaining);
+      if (targetId) {
+        localStorage.removeItem(`sincro_pairing_done_${targetId}`);
+      }
+      localStorage.removeItem('sincro_onboarding_meta');
+      localStorage.removeItem('sincro_session');
+    } catch {
+      // ignore
+    }
+    clearAllUserData();
+    setAuthUser(null);
+    setAuthStatus('unauthenticated');
+    setIsBiometricsPromptOpen(false);
+    setIsPairingFlowActive(false);
+    setCurrentTab('home');
   };
 
   const loadDemoData = () => {
@@ -917,7 +950,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const addBank = (b: Omit<BankAccount, 'id'>) => {
     triggerHaptic(30);
     setBanks((prev) => {
-      const updated = [...prev, { ...b, id: `bank-${Date.now()}` }];
+      const updated = [
+        ...prev,
+        { ...b, id: `bank-${Date.now()}-${Math.random().toString(36).slice(2, 7)}` },
+      ];
       saveStorage('sincro_banks', updated);
       return updated;
     });
@@ -1383,12 +1419,63 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const addHobbyMilestone = (hobbyId: string, title: string) => {
+    const trimmed = title.trim();
+    if (!trimmed) return;
+    triggerHaptic(25);
+    setHobbies((prev) => {
+      const updated = prev.map((hb) => {
+        if (hb.id !== hobbyId) return hb;
+        return {
+          ...hb,
+          milestones: [
+            ...hb.milestones,
+            {
+              id: `hb-m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              title: trimmed,
+              completed: false,
+            },
+          ],
+        };
+      });
+      saveStorage('sincro_hobbies', updated);
+      return updated;
+    });
+  };
+
   const addPracticeTime = (hobbyId: string, minutes: number) => {
     triggerHaptic(30);
     setHobbies((prev) => {
       const updated = prev.map((hb) =>
         hb.id === hobbyId
           ? { ...hb, practiceMinutesToday: Math.max(0, (hb.practiceMinutesToday || 0) + minutes) }
+          : hb
+      );
+      saveStorage('sincro_hobbies', updated);
+      return updated;
+    });
+  };
+
+  const addHobbyPhoto = (hobbyId: string, photoDataUrl: string) => {
+    if (!photoDataUrl) return;
+    triggerHaptic(25);
+    setHobbies((prev) => {
+      const updated = prev.map((hb) =>
+        hb.id === hobbyId
+          ? { ...hb, photos: [photoDataUrl, ...(hb.photos || [])] }
+          : hb
+      );
+      saveStorage('sincro_hobbies', updated);
+      return updated;
+    });
+  };
+
+  const deleteHobbyPhoto = (hobbyId: string, photoIndex: number) => {
+    triggerHaptic(20);
+    setHobbies((prev) => {
+      const updated = prev.map((hb) =>
+        hb.id === hobbyId
+          ? { ...hb, photos: (hb.photos || []).filter((_, idx) => idx !== photoIndex) }
           : hb
       );
       saveStorage('sincro_hobbies', updated);
@@ -1501,7 +1588,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         hobbies,
         addHobbyProject,
         toggleHobbyMilestone,
+        addHobbyMilestone,
         addPracticeTime,
+        addHobbyPhoto,
+        deleteHobbyPhoto,
         deleteHobbyProject,
         activePracticeHobby,
         openPracticeTimer,
@@ -1520,6 +1610,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
         resetToEmptyState,
         loadDemoData,
+        deleteAccountPermanently,
 
         theme,
         setTheme,

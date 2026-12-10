@@ -146,9 +146,12 @@ export default function DashboardView() {
     setCurrentTab,
     openCaptureSheet,
     triggerHaptic,
+    theme,
   } = useApp();
 
+  const isDark = theme === 'dark';
   const [activeCardIdx, setActiveCardIdx] = useState(0);
+  const [cardFlipTick, setCardFlipTick] = useState(0);
   const [greeting, setGreeting] = useState('BUENAS TARDES');
 
   React.useEffect(() => {
@@ -162,7 +165,8 @@ export default function DashboardView() {
     }
   }, []);
 
-  // Tarjetas con estética Liquid Glass (Efectivo siempre + bancos creados por el usuario)
+  // Tarjetas con estética Liquid Glass adaptativa:
+  // En día brilla con base clara y destellos blancos; en noche refleja más oscuro con acabado de vidrio ahumado/obsidiana.
   const walletCards = useMemo<DashboardCardItem[]>(() => {
     const efectivoCard: DashboardCardItem = {
       id: 'card-efectivo',
@@ -171,12 +175,18 @@ export default function DashboardView() {
       balance: accountBalances.Efectivo,
       number: '••••  ••••  ••••  CASH',
       network: 'Disponible',
-      glassTint:
-        'linear-gradient(135deg, rgba(110, 231, 183, 0.56) 0%, rgba(16, 185, 129, 0.72) 50%, rgba(4, 120, 87, 0.84) 100%)',
-      glassBorder: 'rgba(167, 243, 208, 0.72)',
-      glowShadow: '0 18px 36px -10px rgba(16, 185, 129, 0.38)',
-      backPeekBg:
-        'linear-gradient(135deg, rgba(16, 185, 129, 0.85) 0%, rgba(4, 120, 87, 0.92) 100%)',
+      glassTint: isDark
+        ? 'linear-gradient(135deg, rgba(6, 48, 38, 0.94) 0%, rgba(3, 30, 24, 0.96) 50%, rgba(2, 18, 14, 0.98) 100%)'
+        : 'linear-gradient(135deg, rgba(110, 231, 183, 0.56) 0%, rgba(16, 185, 129, 0.72) 50%, rgba(4, 120, 87, 0.84) 100%)',
+      glassBorder: isDark
+        ? 'rgba(16, 185, 129, 0.25)'
+        : 'rgba(167, 243, 208, 0.72)',
+      glowShadow: isDark
+        ? '0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 0 18px -4px rgba(16, 185, 129, 0.18)'
+        : '0 18px 36px -10px rgba(16, 185, 129, 0.38)',
+      backPeekBg: isDark
+        ? 'linear-gradient(135deg, rgba(10, 22, 18, 0.9) 0%, rgba(4, 12, 10, 0.96) 100%)'
+        : 'linear-gradient(135deg, rgba(16, 185, 129, 0.85) 0%, rgba(4, 120, 87, 0.92) 100%)',
     };
 
     const bankCards: DashboardCardItem[] = banks.map((b, i) => {
@@ -188,15 +198,23 @@ export default function DashboardView() {
         balance: bal,
         number: `••••  ••••  ••••  ${1000 + i}`,
         network: b.kind === 'TC' ? 'Crédito' : 'Débito',
-        glassTint: `linear-gradient(135deg, color-mix(in srgb, ${b.color} 52%, rgba(255,255,255,0.65)) 0%, color-mix(in srgb, ${b.color} 76%, transparent) 55%, color-mix(in srgb, ${b.color} 86%, #000000 14%) 100%)`,
-        glassBorder: `color-mix(in srgb, ${b.color} 50%, #ffffff 50%)`,
-        glowShadow: `0 18px 36px -10px color-mix(in srgb, ${b.color} 45%, transparent)`,
-        backPeekBg: `linear-gradient(135deg, ${b.color} 0%, color-mix(in srgb, ${b.color} 80%, #000000 20%) 100%)`,
+        glassTint: isDark
+          ? `linear-gradient(135deg, color-mix(in srgb, ${b.color} 32%, #08080a 68%) 0%, color-mix(in srgb, ${b.color} 20%, #030304 80%) 55%, #010102 100%)`
+          : `linear-gradient(135deg, color-mix(in srgb, ${b.color} 52%, rgba(255,255,255,0.65)) 0%, color-mix(in srgb, ${b.color} 76%, transparent) 55%, color-mix(in srgb, ${b.color} 86%, #000000 14%) 100%)`,
+        glassBorder: isDark
+          ? `color-mix(in srgb, ${b.color} 30%, rgba(255, 255, 255, 0.12))`
+          : `color-mix(in srgb, ${b.color} 50%, #ffffff 50%)`,
+        glowShadow: isDark
+          ? `0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 0 20px -6px color-mix(in srgb, ${b.color} 22%, transparent)`
+          : `0 18px 36px -10px color-mix(in srgb, ${b.color} 45%, transparent)`,
+        backPeekBg: isDark
+          ? `linear-gradient(135deg, color-mix(in srgb, ${b.color} 22%, #070709 78%) 0%, #020203 100%)`
+          : `linear-gradient(135deg, ${b.color} 0%, color-mix(in srgb, ${b.color} 80%, #000000 20%) 100%)`,
       };
     });
 
     return [efectivoCard, ...bankCards];
-  }, [accountBalances, banks]);
+  }, [accountBalances, banks, isDark]);
 
   const safeIdx = walletCards.length > 0 ? activeCardIdx % walletCards.length : 0;
   const currentCard = walletCards[safeIdx] || walletCards[0];
@@ -205,6 +223,7 @@ export default function DashboardView() {
   const handleNextCard = () => {
     triggerHaptic(25);
     setActiveCardIdx((prev) => (prev + 1) % walletCards.length);
+    setCardFlipTick((t) => t + 1);
   };
 
   // Métricas de Salud calculadas (cíclicas, sin tope en 100%)
@@ -225,7 +244,7 @@ export default function DashboardView() {
       {/* FILA 1: Icono de Usuario a la izquierda + Saludo           */}
       {/* ========================================================= */}
       <div className="flex items-center gap-3 pt-1">
-        {/* Icono / Avatar circular Liquid Glass a la izquierda del saludo */}
+        {/* Icono / Avatar HIG */}
         <div
           role="button"
           tabIndex={0}
@@ -239,67 +258,64 @@ export default function DashboardView() {
               setCurrentTab('settings');
             }
           }}
-          className="relative w-11 h-11 rounded-full liquid-glass-pill lg-btn lg-btn-clear lg-btn-dome flex items-center justify-center active:scale-95 transition-transform shrink-0 cursor-pointer overflow-hidden"
+          className="relative w-11 h-11 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/5 dark:border-white/10 shadow-sm flex items-center justify-center active:scale-95 transition-transform shrink-0 cursor-pointer overflow-hidden"
           title="Ajustes y Perfil"
         >
-          {/* Reflejo especular superior de gota de cristal */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0.5 inset-x-2 h-2.5 rounded-full bg-gradient-to-b from-white/80 to-transparent blur-[0.5px] z-20"
-          />
           {activeUser.avatarUrl ? (
             <Image
               src={activeUser.avatarUrl}
               alt={activeUser.displayName || 'Usuario'}
               width={44}
               height={44}
-              className="w-full h-full rounded-full object-cover relative z-10"
+              className="w-full h-full rounded-xl object-cover relative z-10"
             />
           ) : (
             <UserIcon
               className="relative z-10 w-5 h-5 text-[color:var(--accent-warm)]"
-              strokeWidth={2.3}
+              strokeWidth={2.2}
             />
           )}
         </div>
 
         {/* Saludo: BUENAS NOCHES / Usuario */}
         <div className="flex flex-col justify-center">
-          <span className="text-[11px] font-extrabold tracking-wider text-[color:var(--accent-warm)] uppercase block leading-none">
+          <span className="text-[11px] font-semibold tracking-wider text-gray-500 uppercase block leading-none">
             {greeting}
           </span>
-          <h1 className="text-[26px] font-black text-[var(--mk-ink)] tracking-tight mt-1 leading-none">
+          <h1 className="text-[26px] font-semibold text-[var(--mk-ink)] tracking-tight mt-1 leading-none">
             {activeUser.displayName || 'Alejandro'}
           </h1>
         </div>
       </div>
 
       {/* ========================================================= */}
-      {/* FILA 2: Tarjetas Bancarias Liquid Glass + Switcher Lateral */}
+      {/* FILA 2: Tarjetas Bancarias HIG + Switcher Lateral          */}
       {/* ========================================================= */}
-      <section aria-label="Tarjetas bancarias" className="pt-0.5">
-        <div className="flex items-start gap-2.5">
-          {/* Pila de Tarjetas Liquid Glass (Izquierda) */}
-          <div className="relative flex-1 min-w-0 pb-3.5 pr-3">
+      <section aria-label="Tarjetas bancarias" className="pt-0.5 overflow-hidden touch-pan-y">
+        <div className="flex items-start gap-2.5 overflow-hidden">
+          {/* Pila de Tarjetas (Izquierda) */}
+          <div className="relative flex-1 min-w-0 pb-3.5 pr-3 overflow-hidden">
             {/* Tarjeta trasera (segunda tarjeta) asomándose abajo y a la derecha */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 bottom-3.5 right-3 translate-x-3 translate-y-3.5 rounded-[22px] backdrop-blur-xl transition-all duration-300 z-0"
+              className="absolute inset-x-0 top-0 bottom-3.5 right-3 translate-x-3 translate-y-3.5 rounded-2xl transition-all duration-300 z-0 shadow-sm"
               style={{
                 background:
-                  safeIdx === 0
-                    ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.88) 0%, rgba(214, 39, 37, 0.95) 100%)'
-                    : nextCard.backPeekBg,
-                border: '1px solid rgba(255, 255, 255, 0.42)',
-                boxShadow:
-                  '0 12px 24px -8px rgba(0, 0, 0, 0.28), inset 0 1px 0.5px rgba(255, 255, 255, 0.5)',
+                  walletCards.length > 1
+                    ? nextCard.backPeekBg
+                    : isDark
+                    ? 'linear-gradient(135deg, rgba(14, 22, 19, 0.85) 0%, rgba(6, 12, 10, 0.95) 100%)'
+                    : 'linear-gradient(135deg, rgba(16, 185, 129, 0.45) 0%, rgba(4, 120, 87, 0.6) 100%)',
+                border: isDark
+                  ? '1px solid rgba(255, 255, 255, 0.08)'
+                  : '1px solid rgba(255, 255, 255, 0.42)',
               }}
             />
 
-            {/* Tarjeta frontal activa con refracción Liquid Glass */}
+            {/* Tarjeta frontal activa */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={currentCard.id}
+                key={`${currentCard.id}-${cardFlipTick}`}
                 initial={{ opacity: 0, x: 20, scale: 0.96, rotateY: -6 }}
                 animate={{ opacity: 1, x: 0, scale: 1, rotateY: 0 }}
                 exit={{ opacity: 0, x: -20, scale: 0.96, rotateY: 6 }}
@@ -316,79 +332,108 @@ export default function DashboardView() {
                     setCurrentTab('finances');
                   }
                 }}
-                className="relative z-10 rounded-[22px] p-4 h-[154px] flex flex-col justify-between cursor-pointer select-none overflow-hidden backdrop-blur-2xl saturate-[190%] active:scale-[0.985] transition-transform"
+                className="relative z-10 rounded-2xl p-4 h-[154px] flex flex-col justify-between cursor-pointer select-none overflow-hidden shadow-sm active:scale-[0.985] transition-transform"
                 style={{
-                  background: `linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 100%), ${currentCard.glassTint}`,
+                  background: isDark
+                    ? `linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.22) 38%, rgba(0, 0, 0, 0.52) 100%), ${currentCard.glassTint}`
+                    : `linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 100%), ${currentCard.glassTint}`,
                   border: `1px solid ${currentCard.glassBorder}`,
-                  boxShadow: `${currentCard.glowShadow}, inset 0 2px 1px 0 rgba(255, 255, 255, 0.78), inset 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 -10px 22px -12px rgba(0, 20, 40, 0.28)`,
                 }}
                 title="Toca para abrir Finanzas"
               >
-                {/* Destello diagonal de refracción de cristal */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -left-12 w-48 h-48 rounded-full bg-white/35 blur-2xl"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_20%,rgba(255,255,255,0.24)_36%,transparent_50%)]"
-                />
-
-                {/* Fila superior: Nombre del banco en cápsula de cristal + Saldo */}
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white/30 backdrop-blur-md border border-white/50 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.8)] text-[14px] font-black tracking-tight text-[#041827] leading-none">
-                      {currentCard.name}
+                {currentCard.id === 'card-efectivo' ? (
+                  <div className="relative z-10 h-full flex flex-col justify-between">
+                    <span
+                      className={`text-[15px] font-semibold tracking-tight leading-none ${
+                        isDark ? 'text-white/90' : 'text-[#041827]'
+                      }`}
+                    >
+                      Efectivo
                     </span>
-                  </div>
-
-                  <div className="text-right">
-                    <span className="text-[20px] font-black tracking-tight text-[#041827] drop-shadow-[0_1px_0_rgba(255,255,255,0.4)] leading-none">
+                    <span
+                      className={`text-[30px] font-semibold tracking-tight leading-none ${
+                        isDark ? 'text-white' : 'text-[#041827]'
+                      }`}
+                    >
                       {money(currentCard.balance).replace('.00', '')}
                     </span>
                   </div>
-                </div>
+                ) : (
+                  <>
+                    {/* Fila superior: Nombre del banco + Saldo */}
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`px-3 py-1 rounded-lg backdrop-blur-md text-[14px] font-semibold tracking-tight leading-none transition-colors ${
+                            isDark
+                              ? 'bg-white/10 border border-white/15 text-white/95'
+                              : 'bg-white/40 border border-white/50 text-[#041827]'
+                          }`}
+                        >
+                          {currentCard.name}
+                        </span>
+                      </div>
 
-                {/* Fila central: Chip EMV de cristal/metal + Contactless */}
-                <div className="relative z-10 flex items-center justify-between my-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-7 rounded-[7px] bg-gradient-to-br from-white/85 via-slate-200/80 to-slate-400/75 backdrop-blur-md border border-white/70 shadow-[0_2px_6px_rgba(0,0,0,0.15),inset_0_1px_1px_#ffffff] relative overflow-hidden flex items-center justify-center">
-                      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-slate-600/30" />
-                      <div className="absolute inset-y-0 left-1/3 w-[1px] bg-slate-600/30" />
-                      <div className="absolute inset-y-0 right-1/3 w-[1px] bg-slate-600/30" />
-                      <div className="w-3.5 h-3.5 rounded-[3px] border border-slate-600/30 bg-amber-200/30" />
+                      <div className="text-right">
+                        <span
+                          className={`text-[20px] font-semibold tracking-tight leading-none transition-colors ${
+                            isDark ? 'text-white' : 'text-[#041827]'
+                          }`}
+                        >
+                          {money(currentCard.balance).replace('.00', '')}
+                        </span>
+                      </div>
                     </div>
-                    <Wifi className="w-4 h-4 rotate-90 text-[#041827]/70" strokeWidth={2.3} />
-                  </div>
 
-                  {/* Subtítulo discreto de la cuenta */}
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#041827]/65 px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-sm">
-                    {currentCard.subtitle}
-                  </span>
-                </div>
+                    {/* Fila central: Chip EMV + Contactless */}
+                    <div className="relative z-10 flex items-center justify-start my-2">
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className={`w-10 h-7 rounded-lg backdrop-blur-md border relative overflow-hidden flex items-center justify-center transition-colors ${
+                            isDark
+                              ? 'bg-gradient-to-br from-amber-300/35 via-amber-500/25 to-amber-700/35 border-amber-400/35'
+                              : 'bg-gradient-to-br from-white/85 via-slate-200/80 to-slate-400/75 border-white/70'
+                          }`}
+                        >
+                          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-slate-600/30 dark:bg-amber-200/30" />
+                          <div className="absolute inset-y-0 left-1/3 w-[1px] bg-slate-600/30 dark:bg-amber-200/30" />
+                          <div className="absolute inset-y-0 right-1/3 w-[1px] bg-slate-600/30 dark:bg-amber-200/30" />
+                          <div className="w-3.5 h-3.5 rounded-[3px] border border-slate-600/30 dark:border-amber-300/30 bg-amber-200/30 dark:bg-amber-400/30" />
+                        </div>
+                        <Wifi
+                          className={`w-4 h-4 rotate-90 transition-colors ${
+                            isDark ? 'text-white/70' : 'text-[#041827]/70'
+                          }`}
+                          strokeWidth={2.3}
+                        />
+                      </div>
+                    </div>
 
-                {/* Fila inferior: Numeración + Marca de red (Visa / Mastercard) */}
-                <div className="relative z-10 flex items-end justify-between gap-2 pt-0.5">
-                  <p className="text-[13.5px] sm:text-[15px] font-bold tracking-[0.06em] text-[#041827]/90 font-mono leading-none truncate">
-                    {currentCard.number}
-                  </p>
-                  <span className="text-[15px] font-black italic tracking-tight text-[#041827] drop-shadow-[0_1px_0_rgba(255,255,255,0.45)] leading-none shrink-0">
-                    {currentCard.network}
-                  </span>
-                </div>
+                    {/* Fila inferior: Tipo de tarjeta abajo en la esquina sin recuadro */}
+                    <div className="relative z-10 flex items-end justify-end pt-0.5">
+                      <span
+                        className={`text-[12px] font-semibold tracking-wide leading-none transition-colors ${
+                          isDark ? 'text-white/80' : 'text-[#041827]/85'
+                        }`}
+                      >
+                        {currentCard.subtitle}
+                      </span>
+                    </div>
+                  </>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Píldora Vertical Interactiva para intercambiar tarjetas (Formato Cápsula Stadium + Domo Circular) */}
+          {/* Botón Vertical para intercambiar tarjetas (HIG Squircle rounded-2xl + shadow-sm) */}
           <motion.button
             type="button"
-            whileTap={{ scale: 0.94 }}
+            whileTap={{ scale: 0.96 }}
             onClick={handleNextCard}
             aria-label="Intercambiar tarjeta bancaria"
             title={`Cambiar a ${nextCard.name}`}
             style={{ height: 170 }}
-            className="relative z-20 w-[50px] h-[170px] min-h-[170px] shrink-0 rounded-full liquid-glass-pill lg-btn lg-btn-frosted p-2 flex flex-col items-center justify-between cursor-pointer group select-none"
+            className="relative z-20 w-[50px] h-[170px] min-h-[170px] shrink-0 rounded-2xl bg-white dark:bg-[#1C1C1E] border border-black/[0.04] dark:border-white/[0.08] shadow-sm p-2 flex flex-col items-center justify-between cursor-pointer group select-none"
           >
             {/* Indicadores verticales de las tarjetas en la pila */}
             <div className="flex flex-col items-center gap-1.5 pt-2">
@@ -396,33 +441,28 @@ export default function DashboardView() {
                 const isActive = idx === safeIdx;
                 return (
                   <span
-                    key={c.id}
+                    key={`${c.id}-${idx}`}
                     className={`rounded-full transition-all duration-300 ${
                       isActive
-                        ? 'w-2 h-5 bg-[color:var(--accent-warm)] shadow-[0_0_8px_var(--accent-warm)]'
-                        : 'w-1.5 h-1.5 bg-[var(--mk-muted)]/40 group-hover:bg-[var(--mk-muted)]/70'
+                        ? 'w-2 h-5 bg-[color:var(--accent-warm)]'
+                        : 'w-1.5 h-1.5 bg-gray-400/40 group-hover:bg-gray-500/70'
                     }`}
                   />
                 );
               })}
             </div>
 
-            {/* Botón redondito con cristal puro Liquid Glass (sin tinte amarillo) */}
+            {/* Botón interior con rounded-xl y shadow-sm */}
             <motion.div
               key={safeIdx}
               initial={{ rotate: -90, scale: 0.85 }}
               animate={{ rotate: 0, scale: 1 }}
               transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-              className="relative w-9 h-9 rounded-full lg-btn lg-btn-clear lg-btn-dome flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden"
+              className="relative w-9 h-9 rounded-xl bg-[#F2F2F7] dark:bg-[#2C2C2E] shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden"
             >
-              {/* Reflejo especular superior de gota de cristal */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0.5 inset-x-1.5 h-2.5 rounded-full bg-gradient-to-b from-white/80 to-transparent blur-[0.5px]"
-              />
               <Repeat
                 className="relative z-10 w-4 h-4 text-[var(--mk-ink)] opacity-80 group-hover:opacity-100 transition-opacity"
-                strokeWidth={2.4}
+                strokeWidth={2.2}
               />
             </motion.div>
           </motion.button>
@@ -430,10 +470,10 @@ export default function DashboardView() {
       </section>
 
       {/* ========================================================= */}
-      {/* FILA 3: SALUD (Contenedor Liquid Glass con las 3 métricas) */}
+      {/* FILA 3: SALUD (Tarjeta bg-white rounded-2xl)              */}
       {/* ========================================================= */}
-      <LiquidCard variant="frosted" cornerRadius={22} className="mt-7 p-3.5 space-y-2.5">
-        <span className="mk-label">Salud</span>
+      <LiquidCard variant="frosted" cornerRadius={16} className="mt-7 p-4 space-y-2.5 bg-white dark:bg-[#1C1C1E] rounded-2xl">
+        <span className="mk-label text-gray-500 font-semibold">Salud</span>
 
         <div className="grid grid-cols-3 gap-2.5">
           {/* Tarjeta 1: Calorías */}
@@ -441,7 +481,7 @@ export default function DashboardView() {
             role="button"
             tabIndex={0}
             onClick={() => openCaptureSheet('nutrition', false)}
-            className="rounded-[20px] lg-shape-rounded lg-btn lg-btn-frosted p-3 flex flex-col items-center justify-center gap-1.5 group relative overflow-hidden cursor-pointer"
+            className="rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] p-3 flex flex-col items-center justify-center gap-1.5 group relative overflow-hidden cursor-pointer active:scale-95 transition-transform"
           >
             <CyclicMetricRing
               current={caloriesConsumed}
@@ -457,16 +497,10 @@ export default function DashboardView() {
               <Apple className="w-5 h-5" strokeWidth={2.1} />
             </CyclicMetricRing>
 
-            <span className="text-[11px] font-extrabold text-[var(--mk-ink)] leading-none mt-0.5">
+            <span className="text-[11px] font-semibold text-[var(--mk-ink)] leading-none mt-0.5">
               Calorías
             </span>
-            <span
-              className={`text-[9px] font-bold leading-none ${
-                caloriesExceeded
-                  ? 'text-red-500 dark:text-red-400'
-                  : 'text-emerald-600 dark:text-emerald-400'
-              }`}
-            >
+            <span className="text-[10px] font-medium text-gray-500 leading-none">
               {caloriesConsumed.toLocaleString()}/{caloriesTarget.toLocaleString()} Cal
             </span>
           </div>
@@ -476,7 +510,7 @@ export default function DashboardView() {
             role="button"
             tabIndex={0}
             onClick={() => openCaptureSheet('habits', false)}
-            className="rounded-[20px] lg-shape-rounded lg-btn lg-btn-frosted p-3 flex flex-col items-center justify-center gap-1.5 group relative overflow-hidden cursor-pointer"
+            className="rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] p-3 flex flex-col items-center justify-center gap-1.5 group relative overflow-hidden cursor-pointer active:scale-95 transition-transform"
           >
             <CyclicMetricRing
               current={waterLitersNum}
@@ -488,10 +522,10 @@ export default function DashboardView() {
               <GlassWater className="w-5 h-5" strokeWidth={2.1} />
             </CyclicMetricRing>
 
-            <span className="text-[11px] font-extrabold text-[var(--mk-ink)] leading-none mt-0.5">
+            <span className="text-[11px] font-semibold text-[var(--mk-ink)] leading-none mt-0.5">
               Agua
             </span>
-            <span className="text-[9px] font-bold text-sky-500 leading-none">
+            <span className="text-[10px] font-medium text-gray-500 leading-none">
               {waterLiters}/{waterTargetLiters} L
             </span>
           </div>
@@ -501,7 +535,7 @@ export default function DashboardView() {
             role="button"
             tabIndex={0}
             onClick={() => setCurrentTab('workout')}
-            className="rounded-[20px] lg-shape-rounded lg-btn lg-btn-frosted p-3 flex flex-col items-center justify-center gap-1.5 group relative overflow-hidden cursor-pointer"
+            className="rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] p-3 flex flex-col items-center justify-center gap-1.5 group relative overflow-hidden cursor-pointer active:scale-95 transition-transform"
           >
             <CyclicMetricRing
               current={workoutCurrent}
@@ -513,10 +547,10 @@ export default function DashboardView() {
               <Dumbbell className="w-5 h-5" strokeWidth={2.1} />
             </CyclicMetricRing>
 
-            <span className="text-[11px] font-extrabold text-[var(--mk-ink)] leading-none mt-0.5">
+            <span className="text-[11px] font-semibold text-[var(--mk-ink)] leading-none mt-0.5">
               Ejercicio
             </span>
-            <span className="text-[9px] font-bold text-amber-500 leading-none">
+            <span className="text-[10px] font-medium text-gray-500 leading-none">
               {workoutCurrent}/{workoutGoal} sem
             </span>
           </div>
@@ -524,42 +558,42 @@ export default function DashboardView() {
       </LiquidCard>
 
       {/* ========================================================= */}
-      {/* FILA 4: AGENDA (Debajo de Salud: Próximo evento del día)   */}
+      {/* FILA 4: AGENDA (Tarjeta bg-white rounded-2xl)             */}
       {/* ========================================================= */}
       <LiquidCard
         variant="frosted"
-        cornerRadius={22}
+        cornerRadius={16}
         interactive
         onClick={() => {
           triggerHaptic(20);
           setCurrentTab('calendar');
         }}
-        className="p-3.5 space-y-2.5"
+        className="p-4 space-y-2.5 bg-white dark:bg-[#1C1C1E] rounded-2xl"
         title="Ir al Calendario"
       >
-        <span className="mk-label">Agenda</span>
+        <span className="mk-label text-gray-500 font-semibold">Agenda</span>
 
         {nextImmediateEvent ? (
-          <div className="rounded-[18px] lg-btn lg-btn-frosted p-3.5 relative overflow-hidden flex items-center justify-between">
+          <div className="rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] p-3.5 relative overflow-hidden flex items-center justify-between">
             <div className="min-w-0 pr-3 relative z-10">
-              <h3 className="text-sm font-extrabold text-[var(--mk-ink)] truncate flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-[var(--mk-ink)] truncate flex items-center gap-1.5">
                 {nextImmediateEvent.isRedacted && (
-                  <Lock className="w-3.5 h-3.5 text-[var(--mk-muted)]" />
+                  <Lock className="w-3.5 h-3.5 text-gray-500" />
                 )}
                 {nextImmediateEvent.title}
               </h3>
 
               <div className="flex items-center gap-2 mt-1">
-                <span className="inline-flex items-center gap-1 text-[10px] text-[var(--mk-muted)] font-medium">
+                <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 font-medium">
                   <Clock className="w-3 h-3 text-[color:var(--accent-warm)]" />
                   {nextImmediateEvent.startTime}{' '}
                   {nextImmediateEvent.endTime ? `- ${nextImmediateEvent.endTime}` : ''}
                 </span>
 
                 <span
-                  className="px-2 py-0.5 rounded-full text-[9px] font-bold border border-white/30 dark:border-white/10"
+                  className="px-2 py-0.5 rounded-lg text-[10px] font-semibold"
                   style={{
-                    backgroundColor: `${nextImmediateEvent.color || '#d62725'}22`,
+                    backgroundColor: `${nextImmediateEvent.color || '#d62725'}18`,
                     color: nextImmediateEvent.color || 'var(--accent-warm)',
                   }}
                 >
@@ -569,20 +603,20 @@ export default function DashboardView() {
             </div>
 
             <div
-              className="w-1.5 self-stretch rounded-full shrink-0 shadow-sm"
+              className="w-1.5 self-stretch rounded-full shrink-0"
               style={{ backgroundColor: nextImmediateEvent.color || 'var(--accent-warm)' }}
             />
           </div>
         ) : (
-          <div className="rounded-[18px] lg-btn lg-btn-frosted p-3.5 flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-full bg-[var(--mk-tile)] flex items-center justify-center text-[color:var(--accent-warm)] shrink-0 group-hover:scale-105 transition-transform">
-              <Calendar className="w-4 h-4" strokeWidth={2.3} />
+          <div className="rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] p-3.5 flex items-center gap-3 group">
+            <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1E] shadow-sm flex items-center justify-center text-[color:var(--accent-warm)] shrink-0 group-hover:scale-105 transition-transform">
+              <Calendar className="w-4 h-4" strokeWidth={2.2} />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[var(--mk-ink)] leading-tight">
+              <p className="text-xs font-semibold text-[var(--mk-ink)] leading-tight">
                 Sin eventos programados para hoy
               </p>
-              <p className="text-[10px] text-[var(--mk-muted)] mt-0.5">
+              <p className="text-[11px] text-gray-500 mt-0.5">
                 Toca para abrir el calendario o usa el botón +
               </p>
             </div>
@@ -599,7 +633,7 @@ export default function DashboardView() {
                   e.stopPropagation();
                   setCurrentTab('calendar');
                 }}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full liquid-glass-pill shrink-0 active:scale-95 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2F2F7] dark:bg-[#2C2C2E] shadow-sm shrink-0 active:scale-95 transition-all cursor-pointer"
               >
                 <span
                   className="w-2 h-2 rounded-full"

@@ -43,13 +43,9 @@ export default function LifestyleHubView() {
           tabIndex={0}
           aria-label="Pareja - Nuestro Espacio"
           onClick={() => handleNavigate('couple')}
-          className="mk-card mk-select-card p-6 sm:p-8 flex items-center justify-center cursor-pointer min-h-[140px] sm:min-h-[160px] group relative overflow-hidden"
+          className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 sm:p-8 flex items-center justify-center cursor-pointer min-h-[140px] sm:min-h-[160px] group relative overflow-hidden"
           title="Nuestro Espacio de Pareja"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-white/30 dark:bg-white/10 blur-2xl"
-          />
           <HeartHandshake className="mk-select-fg w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} />
         </div>
 
@@ -66,7 +62,7 @@ export default function LifestyleHubView() {
             tabIndex={0}
             aria-label="Comidas"
             onClick={() => handleNavigate('meals')}
-            className="mk-card mk-select-card p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
+            className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
             title="Comidas: Planeador y Súper"
           >
             <UtensilsCrossed className="mk-select-fg w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} />
@@ -80,7 +76,7 @@ export default function LifestyleHubView() {
             tabIndex={0}
             aria-label="Hobbies"
             onClick={() => handleNavigate('hobbies')}
-            className="mk-card mk-select-card p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
+            className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 flex items-center justify-center cursor-pointer aspect-square group relative overflow-hidden"
             title="Hobbies: Proyectos y Metas"
           >
             <Music className="mk-select-fg w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} />
@@ -97,13 +93,9 @@ export default function LifestyleHubView() {
           tabIndex={0}
           aria-label="Ejercicio - Workout y Rutinas"
           onClick={() => handleNavigate('workout')}
-          className="mk-card mk-select-card p-6 sm:p-8 flex items-center justify-center cursor-pointer min-h-[140px] sm:min-h-[160px] group relative overflow-hidden"
+          className="mk-card mk-select-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 sm:p-8 flex items-center justify-center cursor-pointer min-h-[140px] sm:min-h-[160px] group relative overflow-hidden"
           title="Ejercicio: Workout y Rutinas"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-white/30 dark:bg-white/10 blur-2xl"
-          />
           <Dumbbell className="mk-select-fg w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} />
         </div>
       </div>

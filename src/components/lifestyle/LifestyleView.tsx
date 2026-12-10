@@ -29,7 +29,7 @@ export default function LifestyleView() {
               triggerHaptic(20);
               setLifestyleSubView('hub');
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-bold text-neutral-400 hover:text-[var(--text-primary)] transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl shadow-sm bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] text-xs font-semibold text-gray-500 hover:text-[var(--text-primary)] transition-all active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" /> Volver a Estilo de Vida
           </button>
@@ -44,7 +44,7 @@ export default function LifestyleView() {
               triggerHaptic(20);
               setLifestyleSubView('hub');
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-bold text-neutral-400 hover:text-[var(--text-primary)] transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl shadow-sm bg-white dark:bg-[#1C1C1E] border border-[var(--border-subtle)] text-xs font-semibold text-gray-500 hover:text-[var(--text-primary)] transition-all active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" /> Volver a Estilo de Vida
           </button>

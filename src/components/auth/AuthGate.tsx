@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { useApp } from '@/context/AppContext';
 import LoginScreen from '@/components/auth/LoginScreen';
-import PairingScreen from '@/components/auth/PairingScreen';
+import OnboardingFlow from '@/components/auth/OnboardingFlow';
 import BiometricReauthScreen from '@/components/auth/BiometricReauthScreen';
 
 export default function AuthGate({ children }: { children: React.ReactNode }) {
@@ -32,7 +32,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     return isBiometricsPromptOpen ? <BiometricReauthScreen /> : <LoginScreen />;
   }
 
-  if (isPairingFlowActive) return <PairingScreen />;
+  if (isPairingFlowActive) return <OnboardingFlow />;
 
   return <>{children}</>;
 }

@@ -1,15 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
-
-const geometricFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-geometric",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   title: "Hi!",
@@ -32,7 +24,10 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#141211",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F2F2F7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -41,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={geometricFont.variable} suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -72,7 +67,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geometricFont.className} antialiased min-h-screen selection:bg-[#003049] selection:text-[#ebe2b7]`}>
+      <body className="font-sans antialiased min-h-screen bg-[#F2F2F7] dark:bg-black text-gray-900 dark:text-white selection:bg-[#003049] selection:text-[#ebe2b7]">
         <AppProvider>
           {children}
         </AppProvider>

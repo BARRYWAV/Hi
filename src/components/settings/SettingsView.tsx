@@ -3,8 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Plus, User, LogOut, Check, X, Sparkles, RefreshCw } from 'lucide-react';
+import { Plus, User, LogOut, Check, X, Sparkles, RefreshCw, Trash2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 import {
   ACCENTS,
   AccentId,
@@ -50,6 +51,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
     logout,
     resetToEmptyState,
     loadDemoData,
+    deleteAccountPermanently,
     triggerHaptic,
   } = useApp();
 
@@ -68,6 +70,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
       : ''
   );
   const [savedFlash, setSavedFlash] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     setName(activeUser.displayName === 'Usuario' ? '' : (activeUser.displayName || ''));
@@ -169,7 +172,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
       {/* Cabecera: Título "Ajustes" + Avatar con "+" + Botón cerrar */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-[var(--mk-ink)] leading-none">
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--mk-ink)] leading-none">
             Ajustes
           </h1>
           <span
@@ -193,7 +196,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
             aria-label="Cambiar foto de perfil"
             title="Cambiar foto de perfil"
           >
-            <span className="w-11 h-11 rounded-full overflow-hidden bg-[var(--mk-tile)] flex items-center justify-center border border-[var(--mk-field-border)]">
+            <span className="w-11 h-11 rounded-xl overflow-hidden bg-white dark:bg-[#1C1C1E] flex items-center justify-center border border-[var(--mk-field-border)] shadow-sm">
               {hasCustomAvatar ? (
                 <Image
                   src={activeUser.avatarUrl}
@@ -203,10 +206,10 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <User className="w-5 h-5 text-[var(--mk-muted)]" />
+                <User className="w-5 h-5 text-gray-500" />
               )}
             </span>
-            <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#8d949c] text-white border-2 border-[var(--mk-card)] flex items-center justify-center">
+            <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-md bg-[#8d949c] text-white border-2 border-[var(--mk-card)] flex items-center justify-center">
               <Plus className="w-2.5 h-2.5" strokeWidth={3.5} />
             </span>
           </motion.div>
@@ -217,7 +220,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
             onClick={handleClose}
             aria-label="Cerrar ajustes"
             title="Cerrar ajustes"
-            className="w-7 h-7 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 active:scale-90 flex items-center justify-center text-[var(--mk-muted)] hover:text-[var(--mk-ink)] transition-all"
+            className="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 active:scale-90 flex items-center justify-center text-gray-500 hover:text-[var(--mk-ink)] shadow-sm transition-all"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -226,7 +229,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
 
       {/* INFORMACION PERSONAL */}
       <div className="space-y-1.5">
-        <span className="mk-caption">Información personal</span>
+        <span className="mk-caption text-gray-500">Información personal</span>
         <input
           id="input-settings-name"
           className="mk-field"
@@ -250,7 +253,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
 
       {/* FISICO */}
       <div className="space-y-1.5">
-        <span className="mk-caption">Físico</span>
+        <span className="mk-caption text-gray-500">Físico</span>
         <div className="grid grid-cols-3 gap-2">
           <input
             id="input-settings-age"
@@ -282,7 +285,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
             aria-label="Peso en kilogramos"
           />
         </div>
-        <div className="grid grid-cols-3 gap-2 text-[9px] text-[var(--mk-muted)] px-1">
+        <div className="grid grid-cols-3 gap-2 text-[9px] text-gray-500 px-1">
           <span>años</span>
           <span>cm</span>
           <span>kg</span>
@@ -291,10 +294,12 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
 
       {/* DISEÑO */}
       <div className="space-y-2">
-        <span className="mk-caption">Diseño</span>
+        <span className="mk-caption text-gray-500">Diseño</span>
 
-        {/* 5 círculos de colores seleccionables */}
-        <div className="rounded-[12px] border border-[var(--mk-field-border)] px-3.5 py-2.5 flex items-center justify-between">
+        <ThemeToggle variant="expanded" />
+
+        {/* 5 colores seleccionables */}
+        <div className="rounded-2xl bg-white dark:bg-[#1C1C1E] border border-[var(--mk-field-border)] px-3.5 py-2.5 flex items-center justify-between">
           {ACCENTS.map((a) => {
             const active = settings.accent === a.id;
             return (
@@ -306,13 +311,12 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
                 aria-label={a.label}
                 aria-pressed={active}
                 title={a.label}
-                className="w-8 h-8 flex items-center justify-center transition-transform active:scale-90 hover:scale-110"
+                className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform active:scale-90 hover:scale-110"
               >
                 <span
-                  className="block w-[22px] h-[22px] rounded-full transition-all duration-300"
+                  className="block w-[22px] h-[22px] rounded-lg shadow-sm transition-all duration-300"
                   style={{
                     backgroundColor: active ? a.color : a.soft,
-                    boxShadow: active ? `0 4px 10px -2px ${a.color}99` : 'none',
                     transform: active ? 'scale(1.12)' : 'scale(1)',
                   }}
                 />
@@ -324,7 +328,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
 
       {/* VACIADO Y DATOS DE PRUEBA */}
       <div className="space-y-2 pt-2 border-t border-[var(--mk-field-border)]">
-        <span className="mk-caption">Modo de Datos</span>
+        <span className="mk-caption text-gray-500">Modo de Datos</span>
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -333,12 +337,12 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
               resetToEmptyState();
               flash();
             }}
-            className="p-2.5 rounded-xl border border-[var(--mk-field-border)] bg-black/[0.02] dark:bg-white/[0.04] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-left transition-all active:scale-[0.98]"
+            className="p-2.5 rounded-xl shadow-sm border border-[var(--mk-field-border)] bg-white dark:bg-[#1C1C1E] hover:opacity-95 text-left transition-all active:scale-[0.98]"
           >
-            <span className="text-[11px] font-bold text-[color:var(--accent-warm)] flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-[color:var(--accent-warm)] flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" /> Vaciar Perfil
             </span>
-            <span className="text-[9px] text-[var(--mk-muted)] block mt-0.5 leading-snug">
+            <span className="text-[9px] text-gray-500 block mt-0.5 leading-snug">
               Ver estado de recién llegado
             </span>
           </button>
@@ -349,16 +353,65 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
               loadDemoData();
               flash();
             }}
-            className="p-2.5 rounded-xl border border-[var(--mk-field-border)] bg-black/[0.02] dark:bg-white/[0.04] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-left transition-all active:scale-[0.98]"
+            className="p-2.5 rounded-xl shadow-sm border border-[var(--mk-field-border)] bg-white dark:bg-[#1C1C1E] hover:opacity-95 text-left transition-all active:scale-[0.98]"
           >
-            <span className="text-[11px] font-bold text-[var(--mk-ink)] flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-[var(--mk-ink)] flex items-center gap-1.5">
               <RefreshCw className="w-3.5 h-3.5 text-emerald-500" /> Cargar Demo
             </span>
-            <span className="text-[9px] text-[var(--mk-muted)] block mt-0.5 leading-snug">
+            <span className="text-[9px] text-gray-500 block mt-0.5 leading-snug">
               Restaurar datos de ejemplo
             </span>
           </button>
         </div>
+
+        {!confirmDelete ? (
+          <button
+            id="btn-delete-account-settings"
+            type="button"
+            onClick={() => {
+              triggerHaptic(30);
+              setConfirmDelete(true);
+            }}
+            className="w-full p-2.5 rounded-xl shadow-sm border border-[#d62725]/25 bg-[#d62725]/5 hover:bg-[#d62725]/10 text-left transition-all active:scale-[0.98]"
+          >
+            <span className="text-[11px] font-semibold text-[#d62725] flex items-center gap-1.5">
+              <Trash2 className="w-3.5 h-3.5" /> Eliminar cuenta para siempre
+            </span>
+            <span className="text-[9px] text-gray-500 block mt-0.5 leading-snug">
+              Borra tu cuenta y todos tus datos de forma permanente
+            </span>
+          </button>
+        ) : (
+          <div className="p-3 rounded-xl border border-[#d62725]/40 bg-[#d62725]/10 space-y-2">
+            <p className="text-[11px] font-semibold text-[#d62725] leading-snug">
+              Esta acción no se puede deshacer. Se eliminarán tu cuenta y todos tus datos.
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic(15);
+                  setConfirmDelete(false);
+                }}
+                className="py-1.5 px-3 rounded-xl text-[11px] font-semibold border border-[var(--mk-field-border)] bg-white dark:bg-[#1C1C1E] text-[var(--mk-ink)] transition-all active:scale-[0.98]"
+              >
+                Cancelar
+              </button>
+              <button
+                id="btn-confirm-delete-account"
+                type="button"
+                onClick={() => {
+                  triggerHaptic([40, 50]);
+                  if (onClose) onClose();
+                  deleteAccountPermanently();
+                }}
+                className="py-1.5 px-3 rounded-xl text-[11px] font-semibold bg-[#d62725] text-white transition-all active:scale-[0.98]"
+              >
+                Sí, eliminar
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Cerrar sesión */}
@@ -371,7 +424,7 @@ export default function SettingsView({ onClose }: { onClose?: () => void } = {})
             if (onClose) onClose();
             logout();
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 text-[11px] font-semibold text-[var(--mk-muted)] hover:text-[color:var(--accent-warm)] transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-[11px] font-semibold text-gray-500 hover:text-[color:var(--accent-warm)] transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" /> Cerrar sesión
         </button>

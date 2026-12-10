@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { Play, Pause, RotateCcw, Check, X, Clock, Flame } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import LiquidGlassSheet from '@/components/ui/LiquidGlassSheet';
 
 export default function PracticeTimerModal() {
   const {
@@ -18,7 +18,6 @@ export default function PracticeTimerModal() {
   const [isRunning, setIsRunning] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Reset when hobby changes
   useEffect(() => {
     if (activePracticeHobby) {
       setSeconds(0);
@@ -29,7 +28,6 @@ export default function PracticeTimerModal() {
     }
   }, [activePracticeHobby]);
 
-  // Stopwatch interval
   useEffect(() => {
     if (isRunning && activePracticeHobby) {
       timerRef.current = setInterval(() => {
@@ -75,99 +73,94 @@ export default function PracticeTimerModal() {
   };
 
   return (
-    <AnimatePresence>
+    <LiquidGlassSheet
+      isOpen={Boolean(activePracticeHobby)}
+      onClose={closePracticeTimer}
+      layoutId={activePracticeHobby ? `shared-practice-timer-${activePracticeHobby.id}` : undefined}
+      isCenter={true}
+      maxWidth="max-w-sm"
+      className="p-6 space-y-6"
+    >
       {activePracticeHobby && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="practice-timer-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
-        >
-          <motion.div
-            layoutId={`shared-practice-timer-${activePracticeHobby.id}`}
-            transition={{ duration: 0.3 }}
-            className="w-full max-w-sm rounded-[var(--radius-card)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-6 relative overflow-hidden"
-          >
-            {/* Subtle accent glow */}
-            <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#d62725]/20 blur-2xl pointer-events-none" />
-
-            {/* Header */}
-            <div className="flex items-center justify-between relative z-10">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#d62725]/15 text-[#d62725] dark:text-[#fcbf48] flex items-center justify-center">
-                  <Clock className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                    Temporizador de Práctica
-                  </span>
-                  <h3 id="practice-timer-title" className="text-sm font-bold text-[var(--text-primary)] truncate max-w-[200px]">
-                    {activePracticeHobby.title}
-                  </h3>
-                </div>
+        <>
+          {/* Header */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-full bg-[#d62725]/12 text-[#d62725] dark:text-[#fcbf48] flex items-center justify-center shrink-0">
+                <Clock className="w-4.5 h-4.5" />
               </div>
-              <button
-                onClick={() => {
-                  triggerHaptic(20);
-                  closePracticeTimer();
-                }}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Stopwatch display */}
-            <div className="text-center py-4 bg-[var(--bg-base)]/60 rounded-2xl border border-[var(--border-subtle)]">
-              <span className="text-5xl font-black tracking-tight font-mono text-[var(--text-primary)] drop-shadow-sm">
-                {formatTime(seconds)}
-              </span>
-              <div className="flex items-center justify-center gap-1.5 mt-2 text-xs font-semibold text-[#f67f00]">
-                <Flame className="w-3.5 h-3.5 fill-[#f67f00]" />
-                <span>
-                  {activePracticeHobby.practiceMinutesToday > 0
-                    ? `${activePracticeHobby.practiceMinutesToday} min acumulados hoy`
-                    : 'Sesión activa de enfoque'}
+              <div className="min-w-0">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 block">
+                  Sesión de enfoque
                 </span>
+                <h3 className="text-[15px] font-semibold text-[var(--mk-ink)] truncate">
+                  {activePracticeHobby.title}
+                </h3>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(18);
+                closePracticeTimer();
+              }}
+              aria-label="Cerrar cronómetro"
+              className="w-8 h-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] flex items-center justify-center text-gray-500 hover:text-[var(--mk-ink)] transition-colors shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
 
-            {/* Action Controls */}
-            <div className="flex items-center justify-center gap-4 relative z-10">
-              <button
-                onClick={handleReset}
-                className="w-12 h-12 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-[var(--text-primary)] flex items-center justify-center transition-transform active:scale-90"
-                title="Reiniciar cronómetro"
-              >
-                <RotateCcw className="w-5 h-5" />
-              </button>
-
-              <button
-                onClick={handleToggle}
-                className={`w-16 h-16 rounded-full flex items-center justify-center text-white shadow-lg transition-transform active:scale-95 ${
-                  isRunning ? 'bg-[#f67f00]' : 'bg-[#d62725]'
-                }`}
-                title={isRunning ? 'Pausar' : 'Iniciar'}
-              >
-                {isRunning ? <Pause className="w-7 h-7 fill-white" /> : <Play className="w-7 h-7 fill-white ml-1" />}
-              </button>
-
-              <button
-                onClick={handleSaveAndClose}
-                className="w-12 h-12 rounded-full bg-emerald-600 text-white hover:bg-emerald-500 flex items-center justify-center transition-transform active:scale-90 shadow-md"
-                title="Guardar minutos y cerrar"
-              >
-                <Check className="w-5 h-5 stroke-[2.5]" />
-              </button>
+          {/* Stopwatch display */}
+          <div className="text-center py-5 bg-black/[0.04] dark:bg-white/[0.05] rounded-3xl border border-[var(--mk-field-border)]">
+            <span className="text-5xl font-semibold tracking-tight font-mono text-[var(--mk-ink)]">
+              {formatTime(seconds)}
+            </span>
+            <div className="flex items-center justify-center gap-1.5 mt-2 text-xs font-semibold text-[#f67f00]">
+              <Flame className="w-3.5 h-3.5 fill-[#f67f00]" />
+              <span>
+                {activePracticeHobby.practiceMinutesToday > 0
+                  ? `${activePracticeHobby.practiceMinutesToday} min acumulados`
+                  : 'Sumando tiempo sin prisas'}
+              </span>
             </div>
+          </div>
 
-            {/* Footer info */}
-            <p className="text-[11px] text-center text-neutral-400">
-              Toca el botón verde para registrar el tiempo invertido en este hobby hoy.
-            </p>
-          </motion.div>
-        </div>
+          {/* Action Controls */}
+          <div className="flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={handleReset}
+              className="w-12 h-12 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-gray-500 hover:text-[var(--mk-ink)] flex items-center justify-center transition-transform active:scale-90"
+              title="Reiniciar cronómetro"
+            >
+              <RotateCcw className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggle}
+              className="w-16 h-16 rounded-full bg-gradient-to-br from-[#d62725] to-[#f67f00] flex items-center justify-center text-white shadow-[0_10px_22px_rgba(214,39,37,0.3),inset_0_1px_2px_rgba(255,255,255,0.4)] transition-transform active:scale-95"
+              title={isRunning ? 'Pausar' : 'Iniciar'}
+            >
+              {isRunning ? <Pause className="w-7 h-7 fill-white" /> : <Play className="w-7 h-7 fill-white ml-1" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSaveAndClose}
+              className="w-12 h-12 rounded-full bg-emerald-600 text-white hover:bg-emerald-500 flex items-center justify-center transition-transform active:scale-90 shadow-sm"
+              title="Guardar tiempo y cerrar"
+            >
+              <Check className="w-5 h-5 stroke-[2.5]" />
+            </button>
+          </div>
+
+          <p className="text-[11px] text-center text-gray-500">
+            Toca el botón verde para sumar este tiempo a tu proyecto.
+          </p>
+        </>
       )}
-    </AnimatePresence>
+    </LiquidGlassSheet>
   );
 }

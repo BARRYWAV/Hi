@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { Button, TabBar } from 'glisse';
+import { Glass } from 'glisse';
 import { useApp, type AppTab } from '@/context/AppContext';
 import {
   Home,
@@ -17,7 +17,7 @@ import QuickCaptureSheet from '@/components/modals/QuickCaptureSheet';
 import WorkoutPlayerModal from '@/components/workout/WorkoutPlayerModal';
 import SettingsView from '@/components/settings/SettingsView';
 import LiquidGlassSheet from '@/components/ui/LiquidGlassSheet';
-import ThemeToggle from '@/components/ui/ThemeToggle';
+import LiquidGlassTabBar from '@/components/ui/liquid-glass/LiquidGlassTabBar';
 import { GlassFold } from '@/components/ui/glass-fold';
 import { applyAccent, loadSettings } from '@/lib/settings';
 
@@ -188,7 +188,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col lg:flex-row transition-colors duration-300 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F2F2F7] dark:bg-black text-[var(--text-primary)] flex flex-col lg:flex-row transition-colors duration-300 relative overflow-hidden">
       {/* Lienzo de fondo global */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <GlassFold
@@ -200,13 +200,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {/* ========================================================= */}
       {/* DESKTOP SIDEBAR                                           */}
       {/* ========================================================= */}
-      <aside className="hidden lg:flex w-76 flex-col justify-between p-6 bg-[var(--lg-frosted-bg)] backdrop-blur-3xl saturate-[185%] border-r border-[var(--mk-border)] shrink-0 sticky top-0 h-screen transition-all duration-300 z-20 shadow-[var(--mk-shadow)]">
+      <aside className="hidden lg:flex w-76 flex-col justify-between p-6 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-lg border-r border-white/20 shrink-0 sticky top-0 h-screen transition-all duration-300 z-20">
         {/* Brand Logo & Sync Badge */}
         <div className="space-y-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               {/* Logotipo Hi! */}
-              <div className="w-10 h-10 rounded-2xl bg-white/90 dark:bg-white/95 shadow-md flex items-center justify-center p-2 border border-white/60 shrink-0 transition-transform hover:scale-105 active:scale-95 duration-200">
+              <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#1C1C1E] shadow-sm flex items-center justify-center p-2 border border-black/5 dark:border-white/10 shrink-0 transition-transform hover:scale-105 active:scale-95 duration-200">
                 <div
                   className="w-full h-full shrink-0 transition-colors duration-300"
                   style={{
@@ -223,10 +223,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 />
               </div>
               <div>
-                <h2 className="text-base font-black tracking-tight text-[color:var(--accent-warm)] transition-colors duration-300">
+                <h2 className="text-base font-semibold tracking-tight text-[color:var(--accent-warm)] transition-colors duration-300">
                   Hi!
                 </h2>
-                <p className="text-[11px] text-[#f67f00] font-bold">
+                <p className="text-[11px] text-gray-500 font-medium">
                   {authUser?.isPaired
                     ? `${activeUser.displayName} & ${authUser.partnerName}`
                     : 'Espacio Personal'}
@@ -234,18 +234,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Quick Sun/Moon toggle & Settings in sidebar top */}
+            {/* Settings in sidebar top */}
             <div className="flex items-center gap-1.5">
-              <ThemeToggle variant="compact" />
               <button
                 id="btn-settings-desktop"
                 type="button"
                 onClick={toggleSettings}
                 aria-label={isSettingsOpen ? 'Salir de Ajustes' : 'Ajustes'}
                 title={isSettingsOpen ? 'Salir de Ajustes' : 'Ajustes'}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all active:scale-90 ${
+                className={`w-8 h-8 rounded-xl shadow-sm flex items-center justify-center border transition-all active:scale-95 ${
                   isSettingsOpen
-                    ? 'lg-btn-accent text-[color:var(--on-accent)] border-transparent shadow-md'
+                    ? 'lg-btn-accent text-[color:var(--on-accent)] border-transparent'
                     : 'lg-btn-frosted text-[color:var(--accent-warm)] border-[var(--mk-field-border)]'
                 }`}
               >
@@ -255,15 +254,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Account Card (Desktop) */}
-          <div className="p-3.5 rounded-[var(--radius-card)] mk-card space-y-2.5">
+          <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1C1C1E] mk-card space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mk-muted)]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
                 Mi cuenta
               </span>
               <button
                 id="btn-logout-desktop"
                 onClick={handleLogout}
-                className="text-[11px] font-bold text-[#d62725] dark:text-[color:var(--accent-warm)] hover:opacity-80 inline-flex w-fit items-center gap-1 px-2.5 py-1 rounded-full transition-opacity"
+                className="text-[11px] font-semibold text-[#d62725] dark:text-[color:var(--accent-warm)] hover:opacity-80 inline-flex w-fit items-center gap-1 px-2.5 py-1 rounded-lg transition-opacity"
                 title="Salir"
               >
                 <LogOut className="w-3.5 h-3.5" /> Salir
@@ -271,33 +270,30 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-[color:var(--accent-warm)] p-0.5 shadow-sm shrink-0 bg-[var(--mk-tile)] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-[color:var(--accent-warm)] p-0.5 shadow-sm shrink-0 bg-[var(--mk-tile)] flex items-center justify-center">
                 {activeUser.avatarUrl ? (
                   <Image
                     src={activeUser.avatarUrl}
                     alt={activeUser.displayName || 'Usuario'}
                     width={44}
                     height={44}
-                    className="w-full h-full rounded-full object-cover"
+                    className="w-full h-full rounded-lg object-cover"
                   />
                 ) : (
                   <UserIcon className="w-5 h-5 text-[color:var(--accent-warm)]" />
                 )}
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-bold truncate text-[var(--text-primary)]">
+                <h4 className="text-sm font-semibold truncate text-[var(--text-primary)]">
                   {activeUser.displayName || 'Usuario'}
                 </h4>
-                <span className="text-[10px] text-[#003049] dark:text-[#ebe2b7] font-semibold flex items-center gap-1">
+                <span className="text-[10px] text-gray-500 font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   {authUser?.isPaired ? `Vinculado con ${authUser.partnerName}` : 'Sin pareja vinculada'}
                 </span>
               </div>
             </div>
           </div>
-
-          {/* Selector de Texturas On/Off Deslizante (Sol y Luna) */}
-          <ThemeToggle variant="expanded" />
 
           {/* Navigation Links */}
           <nav className="space-y-1.5 pt-1">
@@ -309,10 +305,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   key={item.id}
                   id={`nav-desktop-${item.id}`}
                   onClick={() => goTo(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full font-bold text-xs transition-all touch-target-lg lg-btn ${
+                  className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all touch-target-lg lg-btn shadow-sm ${
                     isActive
-                      ? 'lg-btn-accent shadow-md'
-                      : 'text-[var(--mk-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--mk-tile)]'
+                      ? 'lg-btn-accent'
+                      : 'text-gray-500 hover:text-[var(--text-primary)] hover:bg-[var(--mk-tile)]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -327,146 +323,117 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="pt-4 border-t border-[var(--mk-border)] space-y-2.5">
           <button
             onClick={handleFabCapture}
-            className="w-full py-3.5 rounded-full lg-btn lg-btn-primary text-[#ebe2b7] font-bold text-xs flex items-center justify-center gap-2 transition-all touch-target-lg shadow-md"
+            className="w-full py-3.5 rounded-xl lg-btn lg-btn-primary text-[#ebe2b7] font-semibold text-xs flex items-center justify-center gap-2 transition-all touch-target-lg shadow-sm"
           >
             <Plus className="w-4 h-4" /> Captura Rápida
           </button>
-          <div className="text-[10px] text-[var(--mk-muted)] text-center font-medium">
+          <div className="text-[10px] text-gray-500 text-center font-medium">
             PWA Ready • Railway PostgreSQL
           </div>
         </div>
       </aside>
 
+      {/* Mobile Top Header: Liquid Glass HIG (bg-white/70 backdrop-blur-lg border border-white/20) */}
+      <div
+        id="mobile-top-header"
+        className="lg:hidden fixed top-[calc(0.75rem+env(safe-area-inset-top,0px))] inset-x-3 z-30 max-w-md mx-auto pointer-events-none"
+      >
+        <Glass
+          role="banner"
+          className="pointer-events-auto rounded-full px-4 py-2 flex items-center justify-between gap-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-lg border border-black/[0.06] dark:border-white/[0.06] shadow-sm transition-all duration-300"
+        >
+          <button
+            type="button"
+            onClick={() => goTo('home')}
+            className="flex items-center gap-2 active:scale-95 transition-transform cursor-pointer"
+            aria-label="Ir al Dashboard"
+          >
+            <div
+              className="w-6 h-6 shrink-0 transition-colors duration-300"
+              style={{
+                maskImage: 'url(/logo-red.png)',
+                WebkitMaskImage: 'url(/logo-red.png)',
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center',
+                backgroundColor: 'var(--accent-warm)',
+              }}
+            />
+            <span className="text-[14px] font-semibold tracking-tight text-[color:var(--accent-warm)] transition-colors duration-300">
+              Hi!
+            </span>
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              id="btn-settings-mobile"
+              type="button"
+              onClick={toggleSettings}
+              aria-label={isSettingsOpen ? 'Salir de Ajustes' : 'Ajustes'}
+              title={isSettingsOpen ? 'Salir de Ajustes' : 'Ajustes'}
+              className={`w-8 h-8 rounded-xl shadow-sm flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
+                isSettingsOpen
+                  ? 'bg-[var(--accent-warm)] text-[color:var(--on-accent)]'
+                  : 'text-[var(--mk-ink)] hover:bg-black/[0.05] dark:hover:bg-white/[0.1] active:bg-black/[0.08]'
+              }`}
+            >
+              <Settings className="w-4 h-4" strokeWidth={2.2} />
+            </button>
+          </div>
+        </Glass>
+      </div>
+
       {/* ========================================================= */}
       {/* MAIN VIEW CONTENT AREA                                    */}
       {/* ========================================================= */}
       <main className="flex-1 flex flex-col min-w-0 bg-transparent pb-24 lg:pb-0 transition-colors duration-300 relative z-10">
-        {/* Mobile Top Header con verdadero acabado óptico Liquid Glass */}
-        <header className="lg:hidden sticky top-0 z-30 px-4 pt-3 pb-1">
-          <div
-            className="relative rounded-full liquid-glass-pill lg-btn-dome px-3.5 py-2 flex items-center justify-between gap-2 overflow-hidden"
-          >
-            {/* Reflejo especular superior e iluminación diagonal de lente */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 inset-x-4 h-[1.5px] bg-gradient-to-r from-transparent via-white/90 to-transparent"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-8 left-6 w-28 h-16 rounded-full bg-white/35 dark:bg-white/12 blur-xl"
-            />
-
-            <button
-              type="button"
-              onClick={() => goTo('home')}
-              className="relative z-10 flex items-center gap-2 active:scale-95 transition-transform"
-              aria-label="Ir al Dashboard"
-            >
-              <div
-                className="w-6 h-6 shrink-0 transition-colors duration-300 drop-shadow-[0_1px_1px_rgba(255,255,255,0.4)]"
-                style={{
-                  maskImage: 'url(/logo-red.png)',
-                  WebkitMaskImage: 'url(/logo-red.png)',
-                  maskSize: 'contain',
-                  WebkitMaskSize: 'contain',
-                  maskRepeat: 'no-repeat',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskPosition: 'center',
-                  WebkitMaskPosition: 'center',
-                  backgroundColor: 'var(--accent-warm)',
-                }}
-              />
-              <span className="text-[14px] font-black tracking-tight text-[color:var(--accent-warm)] transition-colors duration-300">
-                Hi!
-              </span>
-            </button>
-
-            <div className="relative z-10 flex items-center gap-1.5">
-              <ThemeToggle variant="compact" />
-
-              <button
-                id="btn-settings-mobile"
-                type="button"
-                onClick={toggleSettings}
-                aria-label={isSettingsOpen ? 'Salir de Ajustes' : 'Ajustes'}
-                title={isSettingsOpen ? 'Salir de Ajustes' : 'Ajustes'}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all active:scale-90 ${
-                  isSettingsOpen
-                    ? 'lg-btn-accent text-[color:var(--on-accent)] border-transparent shadow-md'
-                    : 'lg-btn lg-btn-clear lg-btn-dome text-[color:var(--accent-warm)] border-[var(--mk-field-border)]'
-                }`}
-              >
-                <Settings className="w-4 h-4" strokeWidth={2.2} />
-              </button>
-            </div>
-          </div>
-        </header>
-
         {/* Scrollable Page Body */}
-        <div className="flex-1 max-w-5xl w-full mx-auto px-4 pt-3 pb-4 sm:p-6 lg:p-8">
+        <div className="flex-1 max-w-5xl w-full mx-auto px-4 pt-[calc(4.75rem+env(safe-area-inset-top,0px))] lg:pt-6 pb-4 sm:p-6 lg:p-8">
           {children}
         </div>
       </main>
 
       {/* ========================================================= */}
-      {/* MOBILE DOCK: Barra de selección Glisse TabBar + Botón (+) */}
+      {/* MOBILE DOCK: Liquid Glass TabBar + Botón (+) (56px igual) */}
       {/* ========================================================= */}
-      <div
-        id="mobile-dock-container"
-        className={`lg:hidden fixed bottom-[calc(1.75rem+env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto pointer-events-none transition-all duration-300 ease-out ${
-          shouldHideDock
-            ? 'dock-hidden translate-y-32 opacity-0 pointer-events-none'
-            : 'translate-y-0 opacity-100'
-        }`}
-      >
-        <div className="flex items-center justify-center gap-2.5 pointer-events-auto">
-          <TabBar
-            aria-label="Navegación principal"
-            className="glisse-dock-tabbar shadow-2xl"
-            value={
-              currentTab === 'calendar'
-                ? 'calendar'
-                : currentTab === 'apps' ||
-                  currentTab === 'meals' ||
-                  currentTab === 'finances' ||
-                  currentTab === 'workout' ||
-                  currentTab === 'lifestyle'
-                ? 'apps'
-                : 'home'
-            }
-            onValueChange={(id: string) => goTo(id as (typeof NAV_ITEMS)[number]['id'])}
-            items={[
-              {
-                value: 'home',
-                icon: <Home className="w-5 h-5" strokeWidth={2.2} />,
-                label: '',
-              },
-              {
-                value: 'calendar',
-                icon: <Calendar className="w-5 h-5" strokeWidth={2.2} />,
-                label: '',
-              },
-              {
-                value: 'apps',
-                icon: <LayoutGrid className="w-5 h-5" strokeWidth={2.2} />,
-                label: '',
-              },
-            ]}
-          />
-
-          {/* FAB persistente de captura rápida (+) con Liquid Glass */}
-          <Button
-            id="fab-quick-capture"
-            variant="glass"
-            tint="var(--accent-warm)"
-            aria-label="Captura rápida"
-            title="Captura Rápida"
-            onClick={handleFabCapture}
-            icon={<Plus className="w-7 h-7 stroke-[2.6]" />}
-            className="glisse-dock-fab shadow-2xl shrink-0"
-          />
-        </div>
-      </div>
+      <LiquidGlassTabBar
+        hidden={shouldHideDock}
+        activeId={
+          currentTab === 'calendar'
+            ? 'calendar'
+            : currentTab === 'apps' ||
+              currentTab === 'meals' ||
+              currentTab === 'finances' ||
+              currentTab === 'workout' ||
+              currentTab === 'lifestyle'
+            ? 'apps'
+            : 'home'
+        }
+        onChange={(id) => goTo(id as (typeof NAV_ITEMS)[number]['id'])}
+        onOrbClick={handleFabCapture}
+        orbLabel="Captura rápida"
+        orbIcon={<Plus className="w-6 h-6 stroke-[2.5]" />}
+        items={[
+          {
+            id: 'home',
+            label: 'Dashboard',
+            icon: <Home className="w-5 h-5" strokeWidth={2.2} />,
+          },
+          {
+            id: 'calendar',
+            label: 'Calendario',
+            icon: <Calendar className="w-5 h-5" strokeWidth={2.2} />,
+          },
+          {
+            id: 'apps',
+            label: 'Apps',
+            icon: <LayoutGrid className="w-5 h-5" strokeWidth={2.2} />,
+          },
+        ]}
+      />
 
       {/* Islas Flotantes Globales (Centradas) */}
       <QuickCaptureSheet />

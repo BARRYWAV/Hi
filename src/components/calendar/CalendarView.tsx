@@ -14,7 +14,7 @@ import {
   Check,
 } from 'lucide-react';
 import { EventCategory, CalendarEvent } from '@/types';
-import { SegmentedControl, Switch } from 'glisse';
+import { SegmentedControl, Switch, TabBar } from 'glisse';
 import LiquidGlassSheet from '@/components/ui/LiquidGlassSheet';
 import LiquidSegmentedControl from '@/components/ui/liquid-glass/LiquidSegmentedControl';
 
@@ -225,25 +225,27 @@ export default function CalendarView() {
     setFormTime(nextTime);
   };
 
-  // Generate 7-10 carousel pills around today
+  // Semana fija de Lunes a Domingo según la semana activa (no cambia al tocar días de la misma semana)
   const carouselDays = useMemo(() => {
     const list = [];
-    const base = new Date(todayStr + 'T12:00:00');
-    // From -1 (yesterday) to +5 (5 days ahead)
-    for (let offset = -1; offset <= 5; offset++) {
-      const d = new Date(base);
-      d.setDate(base.getDate() + offset);
-      const iso = d.toISOString().split('T')[0];
+    const base = new Date((selectedDate || todayStr) + 'T12:00:00');
+    const dayOfWeek = base.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+    const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const monday = new Date(base);
+    monday.setDate(base.getDate() + diffToMonday);
+
+    const shortNames = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
+
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const iso = `${y}-${m}-${day}`;
       const isToday = iso === todayStr;
 
-      let name = '';
-      if (isToday) {
-        name = 'hoy';
-      } else {
-        const dayIdx = d.getDay();
-        const shortNames = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
-        name = shortNames[dayIdx];
-      }
+      const name = isToday ? 'hoy' : shortNames[d.getDay()];
 
       list.push({
         iso,
@@ -253,7 +255,7 @@ export default function CalendarView() {
       });
     }
     return list;
-  }, [todayStr]);
+  }, [selectedDate, todayStr]);
 
   // Events filtered by selectedDate
   const dayEvents = useMemo(() => {
@@ -336,7 +338,7 @@ export default function CalendarView() {
       <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-2">
           <CalendarIcon className="w-5 h-5 text-[color:var(--accent-warm)] shrink-0" strokeWidth={2.3} />
-          <h1 className="text-[20px] font-extrabold tracking-tight text-[var(--mk-ink)]">
+          <h1 className="text-[20px] font-semibold tracking-tight text-[var(--mk-ink)]">
             Calendario
           </h1>
         </div>
@@ -371,7 +373,7 @@ export default function CalendarView() {
             ]}
           />
 
-          {/* Botón '+' circular del mockup (desaparece al estar dentro del modal) */}
+          {/* Botón '+' del mockup (desaparece al estar dentro del modal) */}
           <motion.div
             role="button"
             tabIndex={0}
@@ -379,7 +381,7 @@ export default function CalendarView() {
             transition={{ duration: 0.3 }}
             onClick={handleOpenCreateModal}
             aria-label="Agregar evento"
-            className={`mk-fab cursor-pointer transition-all duration-200 ${
+            className={`mk-fab rounded-xl shadow-sm cursor-pointer transition-all duration-200 ${
               isCreateModalOpen ? 'opacity-0 scale-75 pointer-events-none' : 'opacity-100 scale-100'
             }`}
           >
@@ -389,58 +391,98 @@ export default function CalendarView() {
       </div>
 
       {/* ========================================================= */}
-      {/* 2. CARRUSEL HORIZONTAL DE FECHAS (Solo visible en Agenda)  */}
+      {/* 2. BARRA SEMANAL DE FECHAS (Lunes a Domingo en Agenda)     */}
       {/* ========================================================= */}
       {viewMode === 'list' && (
-        <div className="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar py-2 px-1">
-          {carouselDays.map((pill) => {
-            const isSelected = selectedDate === pill.iso;
-            const isCurrentToday = pill.isToday;
-
-            return (
-              <button
-                key={pill.iso}
-                type="button"
-                onClick={() => {
-                  triggerHaptic(15);
-                  setSelectedDate(pill.iso);
-                }}
-                className="flex flex-col items-center justify-center shrink-0 min-w-[42px] transition-transform active:scale-95"
-              >
-                {isCurrentToday ? (
-                  /* DÍA ACTUAL: Rojo con texto blanco en modo día, Amarillo con número negro en modo oscuro */
-                  <div
-                    className={`w-11 h-11 rounded-full bg-[#d62725] dark:bg-[#fcbf48] text-white dark:text-black shadow-md flex flex-col items-center justify-center transition-all ${
-                      isSelected ? 'ring-2 ring-[var(--accent-warm)]/40 scale-105' : 'opacity-95'
-                    }`}
-                  >
-                    <span className="text-[9px] font-bold uppercase tracking-tight leading-none">
-                      hoy
-                    </span>
-                    <span className="text-[13px] font-black leading-tight mt-0.5 text-white dark:text-black">
-                      {pill.dayNum}
-                    </span>
-                  </div>
-                ) : (
-                  /* OTROS DÍAS: Formato limpio texto sobre fondo sutil */
-                  <div
-                    className={`w-10 h-10 rounded-full flex flex-col items-center justify-center transition-all ${
-                      isSelected
-                        ? 'bg-[var(--mk-tile)] text-[var(--mk-ink)] font-extrabold ring-1 ring-[var(--mk-field-border)] scale-105'
-                        : 'text-[var(--mk-muted)] hover:text-[var(--mk-ink)]'
-                    }`}
-                  >
-                    <span className="text-[9px] font-semibold tracking-tight uppercase leading-none">
-                      {pill.dayName}
-                    </span>
-                    <span className="text-[12px] font-bold leading-tight mt-0.5">
-                      {pill.dayNum}
-                    </span>
-                  </div>
-                )}
-              </button>
-            );
-          })}
+        <div className="flex items-center justify-center py-1">
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
+                .glisse-week-bar.lg-tab-bar {
+                  --lg-tab-width: clamp(44px, calc((100vw - 40px) / 7), 56px);
+                  --lg-tab-height: 46px;
+                  --lg-tab-inset: 3px;
+                  --lg-thumb-inset: 0px;
+                  --lg-lens-grow-x: 14px;
+                  --lg-lens-grow-y: 10px;
+                  --lg-tab-bend: 0.24;
+                  --lg-tab-dispersion: 1.4;
+                  --lg-tab-selected: var(--mk-ink);
+                  background: transparent !important;
+                  border: none !important;
+                  backdrop-filter: none !important;
+                  -webkit-backdrop-filter: none !important;
+                }
+                .glisse-week-bar > .lg-tab-bar-glass {
+                  background: transparent !important;
+                  box-shadow: none !important;
+                  backdrop-filter: none !important;
+                  -webkit-backdrop-filter: none !important;
+                }
+                .glisse-week-bar > .lg-tab-bar-glass::before,
+                .glisse-week-bar > .lg-tab-bar-glass::after {
+                  display: none !important;
+                }
+                .glisse-week-bar .lg-tab-lens {
+                  border-radius: 9999px !important;
+                }
+                .glisse-week-bar .lg-tab-lens::before {
+                  background: var(--lg-selection) !important;
+                  border-radius: 9999px !important;
+                }
+                .glisse-week-bar[data-lifted] .lg-tab-lens.lg-glass {
+                  background-color: var(--lg-lens) !important;
+                }
+                .glisse-week-bar[data-refracting][data-light] .lg-tab-lens.lg-glass {
+                  background-image: var(--lg-rim, none) !important;
+                }
+                .glisse-week-bar .lg-tab-text {
+                  display: flex !important;
+                  flex-direction: column !important;
+                  align-items: center !important;
+                  justify-content: center !important;
+                  text-box: normal !important;
+                  line-height: 1.1 !important;
+                }
+                .glisse-week-bar .lg-tab-lensed .lg-tab-text {
+                  transform: scale(1.08);
+                  transform-origin: center center;
+                }
+                .glisse-week-bar .lg-tab:not([data-selected]) .is-today-label,
+                .glisse-week-bar[data-away] .lg-tab[data-selected] .is-today-label,
+                .glisse-week-bar .lg-tab-tint .is-today-label,
+                .glisse-week-bar .lg-tab-lensed .is-today-label {
+                  color: var(--accent-warm) !important;
+                }
+              `,
+            }}
+          />
+          <TabBar
+            aria-label="Días de la semana"
+            className="glisse-week-bar"
+            value={selectedDate}
+            onValueChange={(nextIso: string) => {
+              triggerHaptic(15);
+              setSelectedDate(nextIso);
+            }}
+            items={carouselDays.map((pill) => ({
+              value: pill.iso,
+              label: (
+                <span
+                  className={`flex flex-col items-center justify-center leading-none ${
+                    pill.isToday ? 'is-today-label' : ''
+                  }`}
+                >
+                  <span className="text-[9px] font-semibold uppercase tracking-tight leading-none">
+                    {pill.dayName}
+                  </span>
+                  <span className="text-[13px] font-semibold leading-tight mt-0.5">
+                    {pill.dayNum}
+                  </span>
+                </span>
+              ),
+            }))}
+          />
         </div>
       )}
 
@@ -451,20 +493,20 @@ export default function CalendarView() {
         <div className="space-y-2.5">
           {dayEvents.length === 0 ? (
             /* Empty State elegante */
-            <div className="mk-card p-6 text-center space-y-2">
-              <div className="w-10 h-10 rounded-full bg-[var(--mk-tile)] flex items-center justify-center mx-auto text-[color:var(--accent-warm)]">
+            <div className="mk-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-6 text-center space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-[var(--mk-tile)] flex items-center justify-center mx-auto text-[color:var(--accent-warm)]">
                 <CalendarIcon className="w-5 h-5" strokeWidth={2.2} />
               </div>
-              <p className="text-xs font-bold text-[var(--mk-ink)]">
+              <p className="text-xs font-semibold text-[var(--mk-ink)]">
                 No hay eventos programados
               </p>
-              <p className="text-[11px] text-[var(--mk-muted)]">
+              <p className="text-[11px] text-gray-500">
                 Tu agenda está libre. Toca el botón + para registrar tu primer evento o tarea.
               </p>
               <button
                 type="button"
                 onClick={handleOpenCreateModal}
-                className="mt-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-bold text-[11px] shadow-sm active:scale-95 transition-transform"
+                className="mt-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent-warm)] text-[color:var(--on-accent)] font-semibold text-[11px] shadow-sm active:scale-95 transition-transform"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[3]" /> Agregar evento
               </button>
@@ -473,24 +515,24 @@ export default function CalendarView() {
             dayEvents.map((evt) => (
               <div
                 key={evt.id}
-                className="mk-card p-3.5 flex items-center justify-between gap-3 border-l-4 transition-transform active:scale-[0.99]"
+                className="mk-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-3.5 flex items-center justify-between gap-3 border-l-4 transition-transform active:scale-[0.99]"
                 style={{ borderLeftColor: evt.color || 'var(--accent-warm)' }}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    {evt.isRedacted && <Lock className="w-3 h-3 text-[var(--mk-muted)]" />}
-                    <h4 className="text-xs font-extrabold text-[var(--mk-ink)] truncate">
+                    {evt.isRedacted && <Lock className="w-3 h-3 text-gray-500" />}
+                    <h4 className="text-xs font-semibold text-[var(--mk-ink)] truncate">
                       {evt.title}
                     </h4>
                   </div>
-                  <div className="flex items-center gap-2 text-[10px] text-[var(--mk-muted)] mt-1">
+                  <div className="flex items-center gap-2 text-[10px] text-gray-500 mt-1">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {evt.isAllDay ? 'Todo el día' : `${evt.startTime || '09:00'}${evt.endTime ? ` - ${evt.endTime}` : ''}`}
                     </span>
                     <span>•</span>
                     <span
-                      className="px-2 py-0.5 rounded-full text-[9px] font-bold"
+                      className="px-2 py-0.5 rounded-lg text-[9px] font-semibold"
                       style={{
                         backgroundColor: `${evt.color || '#d62725'}18`,
                         color: evt.color || 'var(--accent-warm)',
@@ -502,7 +544,7 @@ export default function CalendarView() {
                 </div>
 
                 {evt.isPrivate && (
-                  <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                  <span className="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
                     Privado
                   </span>
                 )}
@@ -512,9 +554,9 @@ export default function CalendarView() {
         </div>
       ) : (
         /* Vista de cuadrícula mensual */
-        <div className="mk-card p-4 space-y-3">
+        <div className="mk-card bg-white dark:bg-[#1C1C1E] rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--mk-ink)] capitalize">
+            <span className="text-xs font-semibold text-[var(--mk-ink)] capitalize">
               {MONTH_NAMES[currentMonth]} {currentYear}
             </span>
             <div className="flex gap-1">
@@ -529,7 +571,7 @@ export default function CalendarView() {
                     setCurrentMonth((m) => m - 1);
                   }
                 }}
-                className="px-2 py-1 text-xs rounded bg-[var(--mk-tile)] text-[var(--mk-muted)]"
+                className="px-2 py-1 text-xs rounded-lg shadow-sm bg-[var(--mk-tile)] text-gray-500"
               >
                 ←
               </button>
@@ -544,7 +586,7 @@ export default function CalendarView() {
                     setCurrentMonth((m) => m + 1);
                   }
                 }}
-                className="px-2 py-1 text-xs rounded bg-[var(--mk-tile)] text-[var(--mk-muted)]"
+                className="px-2 py-1 text-xs rounded-lg shadow-sm bg-[var(--mk-tile)] text-gray-500"
               >
                 →
               </button>
@@ -553,7 +595,7 @@ export default function CalendarView() {
 
           <div className="grid grid-cols-7 gap-1 text-center">
             {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d) => (
-              <span key={d} className="text-[9px] font-bold text-[var(--mk-muted)] uppercase">
+              <span key={d} className="text-[9px] font-semibold text-gray-500 uppercase">
                 {d}
               </span>
             ))}
@@ -569,13 +611,13 @@ export default function CalendarView() {
                     setSelectedDate(item.dateStr);
                     setViewMode('list');
                   }}
-                  className={`h-10 rounded-lg flex flex-col items-center justify-center cursor-pointer transition-all ${
+                  className={`h-10 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all ${
                     isSelected
-                      ? 'bg-[#d62725] dark:bg-[#fcbf48] text-white dark:text-black font-bold'
+                      ? 'bg-[#d62725] dark:bg-[#fcbf48] text-white dark:text-black font-semibold shadow-sm'
                       : 'hover:bg-[var(--mk-tile)] text-[var(--mk-ink)]'
                   }`}
                 >
-                  <span className="text-[11px] font-bold">{item.day}</span>
+                  <span className="text-[11px] font-semibold">{item.day}</span>
                   {item.events.length > 0 && (
                     <span className="w-1 h-1 rounded-full bg-current mt-0.5" />
                   )}

@@ -141,10 +141,10 @@ export default function WorkoutView() {
       {/* Header Bar */}
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-bold text-[color:var(--accent-warm)] uppercase tracking-wider block">
+          <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block">
             Perfil de {activeUser.displayName}
           </span>
-          <h1 className="text-xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-[var(--text-primary)] tracking-tight flex items-center gap-2">
             <Dumbbell className="w-5 h-5 text-[color:var(--accent-warm)]" />
             Salud & Entrenamiento
           </h1>
@@ -155,7 +155,7 @@ export default function WorkoutView() {
             triggerHaptic(20);
             setIsEditingProfile(!isEditingProfile);
           }}
-          className="p-2.5 rounded-[var(--radius-card)] flat-card text-neutral-300 hover:text-white transition-colors touch-target-lg flex items-center justify-center"
+          className="p-2.5 rounded-xl shadow-sm bg-white dark:bg-[#1C1C1E] flat-card text-gray-500 hover:text-[var(--text-primary)] transition-colors touch-target-lg flex items-center justify-center"
           title="Editar perfil de entrenamiento"
         >
           <Settings className="w-5 h-5" />
@@ -163,40 +163,40 @@ export default function WorkoutView() {
       </div>
 
       {/* ========================================================= */}
-      {/* ONBOARDING ESTÁTICO / EDICIÓN DE PARÁMETROS (Flat)       */}
+      {/* ONBOARDING ESTÁTICO / EDICIÓN DE PARÁMETROS               */}
       {/* ========================================================= */}
       {isEditingProfile && (
-        <div className="p-5 rounded-[var(--radius-card)] flat-card space-y-4 animate-sheet-up">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#1C1C1E] flat-card space-y-4 animate-sheet-up">
+          <h3 className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
             <Settings className="w-4 h-4 text-[color:var(--accent-warm)]" />
             Configuración de Biometría & Equipo
           </h3>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] text-neutral-400 mb-1 block font-bold">Peso (kg)</label>
+              <label className="text-[11px] text-gray-500 mb-1 block font-semibold">Peso (kg)</label>
               <input
                 type="number"
                 step="0.1"
                 value={weightInput}
                 onChange={(e) => setWeightInput(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] text-xs text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
               />
             </div>
             <div>
-              <label className="text-[11px] text-neutral-400 mb-1 block font-bold">Altura (cm)</label>
+              <label className="text-[11px] text-gray-500 mb-1 block font-semibold">Altura (cm)</label>
               <input
                 type="number"
                 value={heightInput}
                 onChange={(e) => setHeightInput(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] text-xs text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
               />
             </div>
           </div>
 
           {/* Inventario de equipo con Toggles */}
           <div>
-            <label className="text-[11px] text-neutral-400 mb-1.5 block font-bold">
+            <label className="text-[11px] text-gray-500 mb-1.5 block font-semibold">
               Inventario de Equipo:
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -209,10 +209,10 @@ export default function WorkoutView() {
                   key={item.key}
                   type="button"
                   onClick={() => toggleEquipment(item.key)}
-                  className={`py-2.5 px-3 rounded-[var(--radius-card)] text-xs font-bold border transition-all touch-target-lg ${
+                  className={`py-2.5 px-3 rounded-xl shadow-sm text-xs font-semibold border transition-all touch-target-lg ${
                     equipmentList.includes(item.key)
                       ? 'bg-[#003049] border-[#003049] text-[#ebe2b7]'
-                      : 'bg-[#181818] border-[#333333] text-neutral-400'
+                      : 'bg-[#F2F2F7] dark:bg-[#181818] border-[var(--border-subtle)] text-gray-500'
                   }`}
                 >
                   [{item.label}]
@@ -224,28 +224,28 @@ export default function WorkoutView() {
           {/* Variables de Entrenamiento */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] text-neutral-400 mb-1 block font-bold">Días / Semana</label>
+              <label className="text-[11px] text-gray-500 mb-1 block font-semibold">Días / Semana</label>
               <select
                 value={daysPerWeek}
                 onChange={(e) => setDaysPerWeek(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] text-xs text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
               >
                 {[2, 3, 4, 5, 6].map((n) => (
-                  <option key={n} value={n} className="bg-[#181818]">
+                  <option key={n} value={n} className="bg-white dark:bg-[#181818]">
                     {n} días
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="text-[11px] text-neutral-400 mb-1 block font-bold">Duración / Sesión</label>
+              <label className="text-[11px] text-gray-500 mb-1 block font-semibold">Duración / Sesión</label>
               <select
                 value={durationMin}
                 onChange={(e) => setDurationMin(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] text-xs text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
               >
                 {[30, 40, 45, 50, 60].map((m) => (
-                  <option key={m} value={m} className="bg-[#181818]">
+                  <option key={m} value={m} className="bg-white dark:bg-[#181818]">
                     {m} minutos
                   </option>
                 ))}
@@ -256,13 +256,13 @@ export default function WorkoutView() {
           <div className="flex gap-2 pt-2">
             <button
               onClick={() => setIsEditingProfile(false)}
-              className="flex-1 py-3 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] text-xs font-bold text-neutral-300 touch-target-lg"
+              className="flex-1 py-3 rounded-xl shadow-sm bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] text-xs font-semibold text-gray-500 touch-target-lg"
             >
               Cancelar
             </button>
             <button
               onClick={handleSaveProfile}
-              className="flex-1 py-3 rounded-[var(--radius-card)] bg-[#003049] text-xs font-bold text-[#ebe2b7] touch-target-lg border border-[#003049]"
+              className="flex-1 py-3 rounded-xl shadow-sm bg-[#003049] text-xs font-semibold text-[#ebe2b7] touch-target-lg border border-[#003049]"
             >
               Guardar Cambios
             </button>
@@ -271,17 +271,17 @@ export default function WorkoutView() {
       )}
 
       {/* ========================================================= */}
-      {/* PANTALLA DIARIA: BIOMETRÍA & GRÁFICO (Visualización de datos) */}
+      {/* PANTALLA DIARIA: BIOMETRÍA & GRÁFICO                      */}
       {/* ========================================================= */}
-      <div className="p-5 rounded-[var(--radius-card)] flat-card space-y-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#1C1C1E] flat-card space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
               Evolución de Peso
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-white">{currentWeight} kg</span>
-              <span className="text-xs font-bold text-[color:var(--accent-warm)]">
+              <span className="text-2xl font-semibold text-[var(--text-primary)]">{currentWeight} kg</span>
+              <span className="text-xs font-semibold text-[color:var(--accent-warm)]">
                 {weightDiff > 0 ? `+${weightDiff}` : weightDiff} kg
               </span>
             </div>
@@ -295,18 +295,18 @@ export default function WorkoutView() {
               value={newWeightLog}
               onChange={(e) => setNewWeightLog(e.target.value)}
               placeholder="Peso kg"
-              className="w-24 px-3 py-2 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] text-xs text-white placeholder-neutral-500"
+              className="w-24 px-3 py-2 rounded-xl bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] placeholder-gray-400"
             />
             <button
               onClick={handleAddWeight}
-              className="px-3.5 py-2 rounded-[var(--radius-card)] bg-[#003049] text-[#ebe2b7] font-bold text-xs touch-target-lg"
+              className="px-3.5 py-2 rounded-xl shadow-sm bg-[#003049] text-[#ebe2b7] font-semibold text-xs touch-target-lg"
             >
               Log
             </button>
           </div>
         </div>
 
-        {/* Minimalist SVG Line Chart (Visualización de datos: #fcbf48 / #f67f00) */}
+        {/* Minimalist SVG Line Chart */}
         <div className="w-full overflow-hidden pt-2">
           <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-24">
             <polyline
@@ -333,7 +333,7 @@ export default function WorkoutView() {
               );
             })}
           </svg>
-          <div className="flex justify-between text-[10px] text-neutral-500 px-2 mt-1 font-bold">
+          <div className="flex justify-between text-[10px] text-gray-500 px-2 mt-1 font-semibold">
             <span>{sortedBiometrics[0]?.date}</span>
             <span>{sortedBiometrics[sortedBiometrics.length - 1]?.date}</span>
           </div>
@@ -347,35 +347,35 @@ export default function WorkoutView() {
         <button
           id="btn-generate-routine"
           onClick={handleGenerateTodayRoutine}
-          className="w-full py-4 rounded-[var(--radius-card)] bg-[#003049] hover:bg-[#002538] text-[#ebe2b7] font-black text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 touch-target-xl border border-[#003049]"
+          className="w-full py-4 rounded-xl shadow-sm bg-[#003049] hover:bg-[#002538] text-[#ebe2b7] font-semibold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 touch-target-xl border border-[#003049]"
         >
           <Sparkles className="w-5 h-5 text-[color:var(--accent-warm)]" />
           Generar Rutina de Hoy
         </button>
 
-        {/* Workout Player Launch Banner (Abre el modo Neumórfico) */}
+        {/* Workout Player Launch Banner */}
         <motion.div
           role="button"
           tabIndex={0}
           layoutId="shared-workout-player"
           transition={{ duration: 0.3 }}
           onClick={openWorkoutPlayer}
-          className="p-4 rounded-[var(--radius-card)] flat-card hover:border-[color:var(--accent-warm)]/40 cursor-pointer flex items-center justify-between active:scale-[0.99] transition-all group touch-target-xl"
+          className="p-4 rounded-2xl bg-white dark:bg-[#1C1C1E] flat-card hover:border-[color:var(--accent-warm)]/40 cursor-pointer flex items-center justify-between active:scale-[0.99] transition-all group touch-target-xl"
         >
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-[var(--radius-card)] bg-[#003049] text-[#ebe2b7] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl shadow-sm bg-[#003049] text-[#ebe2b7] flex items-center justify-center font-semibold">
               <Play className="w-5 h-5 fill-[#ebe2b7] ml-0.5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-white group-hover:underline">
+              <h4 className="text-sm font-semibold text-[var(--text-primary)] group-hover:underline">
                 Iniciar Workout Player Companion
               </h4>
-              <p className="text-xs text-neutral-400">
-                Master Timer ({currentWorkoutProfile.durationPerSessionMin} min) & Controles Neumórficos
+              <p className="text-xs text-gray-500">
+                Master Timer ({currentWorkoutProfile.durationPerSessionMin} min) & Controles Táctiles
               </p>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-neutral-400" />
+          <ChevronRight className="w-5 h-5 text-gray-500" />
         </motion.div>
       </div>
 
@@ -383,7 +383,7 @@ export default function WorkoutView() {
       {generatedRoutine && (
         <div className="space-y-3 pt-2 animate-sheet-up">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-neutral-300 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
               Ejercicios Programados para Hoy ({generatedRoutine.length})
             </span>
           </div>
@@ -392,25 +392,25 @@ export default function WorkoutView() {
             {generatedRoutine.map((exercise, idx) => (
               <div
                 key={idx}
-                className="p-3.5 rounded-[var(--radius-card)] flat-card flex items-center justify-between"
+                className="p-3.5 rounded-2xl bg-white dark:bg-[#1C1C1E] flat-card flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-[var(--radius-card)] bg-[#181818] border border-[#333333] flex items-center justify-center font-bold text-xs text-[color:var(--accent-warm)]">
+                  <div className="w-8 h-8 rounded-xl bg-[#F2F2F7] dark:bg-[#181818] border border-[var(--border-subtle)] flex items-center justify-center font-semibold text-xs text-[color:var(--accent-warm)]">
                     {idx + 1}
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-white">{exercise.name}</h5>
-                    <p className="text-[10px] text-neutral-400 font-bold">
+                    <h5 className="text-xs font-semibold text-[var(--text-primary)]">{exercise.name}</h5>
+                    <p className="text-[10px] text-gray-500 font-semibold">
                       {exercise.target} • [{exercise.equipment}]
                     </p>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-xs font-bold text-[#ebe2b7] block">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] block">
                     {exercise.sets} series
                   </span>
-                  <span className="text-[10px] text-[color:var(--accent-warm)] font-black">
+                  <span className="text-[10px] text-[color:var(--accent-warm)] font-semibold">
                     {exercise.reps}
                   </span>
                 </div>

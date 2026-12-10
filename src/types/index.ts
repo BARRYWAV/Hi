@@ -217,4 +217,5 @@ export interface HobbyProject {
   milestones: HobbyMilestone[];
   category?: string;
   practiceMinutesToday: number;
+  photos?: string[];
 }

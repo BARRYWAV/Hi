@@ -10,7 +10,6 @@ import {
   Clock,
   RefreshCw,
   Plus,
-  ChevronRight,
   Target,
   Check,
   Trash2,
@@ -29,8 +28,6 @@ export default function FinancesView() {
   const {
     accountBalances,
     banks,
-    userDebts,
-    userTransactions,
     savingsGoals,
     addSavingsGoal,
     removeSavingsGoal,
@@ -101,30 +98,10 @@ export default function FinancesView() {
     })),
   ];
 
-  const activeLoans = userDebts.filter((d) => d.status === 'ACTIVE').length;
-
   const others = [
-    {
-      id: 'loans' as const,
-      label: 'Préstamos',
-      sub: activeLoans === 0 ? 'Sin préstamos' : `${activeLoans} activo${activeLoans === 1 ? '' : 's'}`,
-      icon: Clock,
-      tint: 'from-amber-400/25 to-orange-500/10 text-amber-600 dark:text-amber-400',
-    },
-    {
-      id: 'movements' as const,
-      label: 'Movimientos',
-      sub: userTransactions.length === 0 ? 'Sin registros' : `${userTransactions.length} registro${userTransactions.length === 1 ? '' : 's'}`,
-      icon: RefreshCw,
-      tint: 'from-sky-400/25 to-blue-500/10 text-sky-600 dark:text-sky-400',
-    },
-    {
-      id: 'banks' as const,
-      label: 'Bancos',
-      sub: banks.length === 0 ? 'Agrega uno' : `${banks.length} cuenta${banks.length === 1 ? '' : 's'}`,
-      icon: CreditCard,
-      tint: 'from-violet-400/25 to-purple-500/10 text-violet-600 dark:text-violet-400',
-    },
+    { id: 'loans' as const, label: 'Préstamos', icon: Clock },
+    { id: 'movements' as const, label: 'Movimientos', icon: RefreshCw },
+    { id: 'banks' as const, label: 'Bancos', icon: CreditCard },
   ];
 
   return (
@@ -138,12 +115,11 @@ export default function FinancesView() {
       />
 
       {/* TARJETA HERO: saldo total + cuentas */}
-      <section className="mk-hero p-4 pt-5 space-y-4" aria-label="Saldo total">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/25 blur-2xl" />
+      <section className="mk-hero rounded-2xl p-4 pt-5 space-y-4" aria-label="Saldo total">
         <div className="relative z-10">
-          <span className="text-[10px] font-bold uppercase tracking-widest opacity-80">Saldo total</span>
-          <p className="text-[32px] leading-none font-extrabold tracking-tight mt-1">
-            {money(accountBalances.Total)} <span className="text-[13px] font-bold align-middle opacity-90">MXN</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest opacity-80">Saldo total</span>
+          <p className="text-[32px] leading-none font-semibold tracking-tight mt-1">
+            {money(accountBalances.Total)} <span className="text-[13px] font-semibold align-middle opacity-90">MXN</span>
           </p>
         </div>
         <div
@@ -154,16 +130,16 @@ export default function FinancesView() {
           {accounts.map(({ id, label, value, icon: Icon, color }) => (
             <div
               key={id}
-              className={`rounded-[14px] px-2.5 py-2.5 bg-white/24 dark:bg-black/22 backdrop-blur-md border border-white/45 shadow-[0_8px_18px_-6px_rgba(0,0,0,0.28),inset_0_1.5px_0.5px_rgba(255,255,255,0.65)] text-[color:var(--on-accent)] ${
+              className={`rounded-xl px-2.5 py-2.5 bg-white/25 dark:bg-black/25 backdrop-blur-md border border-white/30 text-[color:var(--on-accent)] ${
                 accounts.length > 3 ? 'min-w-[108px] shrink-0' : ''
               }`}
             >
-              <span className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wide opacity-90 truncate">
+              <span className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-wide opacity-90 truncate">
                 {color ? <span className="w-2 h-2 rounded-full shrink-0 border border-white/60" style={{ backgroundColor: color }} /> : <Icon className="w-2.5 h-2.5" />}
                 {label}
               </span>
-              <span className="block text-[13px] font-extrabold mt-1 leading-none truncate">
-                {money(value)} <span className="text-[7px] font-bold opacity-80">MXN</span>
+              <span className="block text-[13px] font-semibold mt-1 leading-none truncate">
+                {money(value)} <span className="text-[7px] font-semibold opacity-80">MXN</span>
               </span>
             </div>
           ))}
@@ -173,7 +149,7 @@ export default function FinancesView() {
       {/* AHORROS */}
       <section className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="mk-label">Ahorros</span>
+          <span className="mk-label text-gray-500 font-semibold">Ahorros</span>
           {savingsGoals.length > 0 && (
             <button
               type="button"
@@ -181,68 +157,84 @@ export default function FinancesView() {
                 triggerHaptic(20);
                 setIsCreatingGoal(true);
               }}
-              className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[color:var(--accent-warm)] active:scale-95 transition-transform"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1C1C1E] shadow-sm text-[10px] font-semibold text-[color:var(--accent-warm)] active:scale-95 transition-transform"
             >
-              <Plus className="w-3.5 h-3.5" strokeWidth={3} /> Nuevo
+              <Plus className="w-3.5 h-3.5" strokeWidth={2.5} /> Nuevo
             </button>
           )}
         </div>
 
         {savingsGoals.length === 0 ? (
-          <button
+          <div
             id="btn-create-savings"
-            type="button"
+            role="button"
+            tabIndex={0}
             onClick={() => {
               triggerHaptic(20);
               setIsCreatingGoal(true);
             }}
-            className="w-full mk-card mk-card-press p-4 flex items-center gap-3 text-left group"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerHaptic(20);
+                setIsCreatingGoal(true);
+              }
+            }}
+            className="w-full bg-white dark:bg-[#1C1C1E] mk-card mk-card-press rounded-2xl p-4 flex items-center gap-3 text-left group cursor-pointer select-none"
           >
-            <span className="w-11 h-11 rounded-[14px] bg-[color-mix(in_srgb,var(--accent-warm)_14%,transparent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <span className="mk-tile w-11 h-11 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <PiggyBank className="w-5 h-5 text-[color:var(--accent-warm)]" strokeWidth={2.1} />
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block text-[13px] font-extrabold text-[var(--mk-ink)]">Crear un ahorro</span>
-              <span className="block text-[10.5px] text-[var(--mk-muted)] mt-0.5">Define una meta y ve cómo crece</span>
+              <span className="block text-[13px] font-semibold text-[var(--mk-ink)]">Crear un ahorro</span>
+              <span className="block text-[11px] text-gray-500 mt-0.5">Define una meta y ve cómo crece</span>
             </span>
-            <span className="w-8 h-8 rounded-full bg-[var(--accent-warm)] text-[color:var(--on-accent)] flex items-center justify-center shadow-md shrink-0">
-              <Plus className="w-4 h-4" strokeWidth={3} />
+            <span className="w-8 h-8 rounded-xl shadow-sm bg-[var(--accent-warm)] text-[color:var(--on-accent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Plus className="w-4 h-4" strokeWidth={2.5} />
             </span>
-          </button>
+          </div>
         ) : (
           <div className="space-y-2">
             {savingsGoals.map((g) => {
               const pct = Math.min(100, Math.round((g.currentAmount / Math.max(1, g.targetAmount)) * 100));
               return (
-                <button
+                <div
                   key={g.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => {
                     triggerHaptic(20);
                     setContributeId(g.id);
                   }}
-                  className="w-full mk-card mk-card-press p-3.5 space-y-2.5 text-left"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      triggerHaptic(20);
+                      setContributeId(g.id);
+                    }
+                  }}
+                  className="w-full bg-white dark:bg-[#1C1C1E] mk-card mk-card-press rounded-2xl p-3.5 space-y-2.5 text-left cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="mk-tile w-9 h-9 rounded-[12px] shrink-0">
+                    <span className="mk-tile w-9 h-9 rounded-xl shrink-0">
                       <PiggyBank className="w-4 h-4 text-[color:var(--accent-warm)]" />
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-[12.5px] font-extrabold text-[var(--mk-ink)] truncate">{g.name}</span>
-                      <span className="block text-[9.5px] font-semibold text-[var(--mk-muted)] truncate">
+                      <span className="block text-[13px] font-semibold text-[var(--mk-ink)] truncate">{g.name}</span>
+                      <span className="block text-[10px] font-medium text-gray-500 truncate">
                         {money(g.currentAmount)} de {money(g.targetAmount)}
                         {g.targetDate ? ` · ${longDate(g.targetDate)}` : ''}
                       </span>
                     </span>
-                    <span className="text-[15px] font-black text-[color:var(--accent-warm)] shrink-0">{pct}%</span>
+                    <span className="text-[15px] font-semibold text-[color:var(--accent-warm)] shrink-0">{pct}%</span>
                   </div>
-                  <div className="relative h-[10px] rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden shadow-[inset_0_1px_2px_rgba(0,0,0,0.12)]">
+                  <div className="relative h-2 rounded-full bg-[#F2F2F7] dark:bg-[#2C2C2E] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[var(--accent-warm)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] transition-all duration-700"
+                      className="h-full rounded-full bg-[var(--accent-warm)] transition-all duration-700"
                       style={{ width: `${Math.max(pct, g.currentAmount > 0 ? 4 : 0)}%` }}
                     />
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -251,27 +243,28 @@ export default function FinancesView() {
 
       {/* OTROS */}
       <section className="space-y-2">
-        <span className="mk-label">Otros</span>
+        <span className="mk-label text-gray-500 font-semibold">Otros</span>
         <div className="grid grid-cols-3 gap-2.5">
-          {others.map(({ id, label, sub, icon: Icon, tint }) => (
-            <button
+          {others.map(({ id, label, icon: Icon }) => (
+            <div
               key={id}
               id={`btn-finances-${id}`}
-              type="button"
+              role="button"
+              tabIndex={0}
               onClick={() => go(id)}
-              className="mk-card mk-card-press p-3 flex flex-col items-start gap-2.5 text-left group relative overflow-hidden"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  go(id);
+                }
+              }}
+              className="bg-white dark:bg-[#1C1C1E] mk-card mk-card-press rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 group cursor-pointer text-center select-none"
             >
-              <span className={`w-10 h-10 rounded-[14px] bg-gradient-to-br ${tint} flex items-center justify-center border border-white/40 dark:border-white/10 group-hover:scale-105 transition-transform`}>
-                <Icon className="w-5 h-5" strokeWidth={2.1} />
+              <span className="mk-tile w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Icon className="w-6 h-6 text-[color:var(--accent-warm)]" strokeWidth={1.9} />
               </span>
-              <span className="w-full">
-                <span className="flex items-center justify-between">
-                  <span className="text-[11.5px] font-extrabold text-[var(--mk-ink)] truncate">{label}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[var(--mk-muted)] shrink-0" />
-                </span>
-                <span className="block text-[9.5px] font-semibold text-[var(--mk-muted)] mt-0.5 truncate">{sub}</span>
-              </span>
-            </button>
+              <span className="text-[11px] font-semibold text-[var(--mk-ink)] truncate w-full">{label}</span>
+            </div>
           ))}
         </div>
       </section>
@@ -295,7 +288,6 @@ export default function FinancesView() {
               onChange={(e) => setGoalName(e.target.value)}
               placeholder="ej. Viaje, Fondo de emergencia"
               className={fieldClass}
-              autoFocus
               required
             />
           </Field>
@@ -315,7 +307,7 @@ export default function FinancesView() {
             <input type="date" value={goalDate} onChange={(e) => setGoalDate(e.target.value)} className={fieldClass} />
           </Field>
           <SubmitButton type="submit" disabled={!goalName.trim() || !(parseFloat(goalTarget) > 0)}>
-            <Target className="w-3.5 h-3.5" strokeWidth={2.6} /> Crear ahorro
+            <Target className="w-3.5 h-3.5" strokeWidth={2.5} /> Crear ahorro
           </SubmitButton>
         </form>
       </FormSheet>
@@ -324,9 +316,9 @@ export default function FinancesView() {
       <FormSheet isOpen={!!contributeGoal} onClose={closeContribute} title={contributeGoal?.name ?? 'Ahorro'} icon={PiggyBank}>
         {contributeGoal && (
           <form onSubmit={submitContribution} className="space-y-3">
-            <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/8 dark:border-white/10 text-center">
-              <p className="text-2xl font-black text-[var(--mk-ink)] tracking-tight">{money(contributeGoal.currentAmount)}</p>
-              <p className="text-[10px] font-semibold text-[var(--mk-muted)] mt-0.5">
+            <div className="p-3 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-black/5 dark:border-white/10 text-center">
+              <p className="text-2xl font-semibold text-[var(--mk-ink)] tracking-tight">{money(contributeGoal.currentAmount)}</p>
+              <p className="text-[11px] font-medium text-gray-500 mt-0.5">
                 de {money(contributeGoal.targetAmount)} · faltan{' '}
                 {money(Math.max(0, contributeGoal.targetAmount - contributeGoal.currentAmount))}
               </p>
@@ -340,11 +332,11 @@ export default function FinancesView() {
                 onChange={(e) => setContribution(e.target.value)}
                 placeholder="500"
                 className={fieldClass}
-                autoFocus
+                required
               />
             </Field>
             <SubmitButton type="submit" disabled={!(parseFloat(contribution) > 0)}>
-              <Check className="w-3.5 h-3.5 stroke-[3]" /> Aportar
+              <Check className="w-3.5 h-3.5 stroke-[2.5]" /> Aportar
             </SubmitButton>
             <button
               type="button"
@@ -352,7 +344,7 @@ export default function FinancesView() {
                 removeSavingsGoal(contributeGoal.id);
                 closeContribute();
               }}
-              className="w-full h-9 rounded-xl text-[11px] font-bold text-red-500 hover:bg-red-500/10 flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full h-9 rounded-xl shadow-sm text-[11px] font-semibold text-red-500 bg-red-500/10 hover:bg-red-500/15 flex items-center justify-center gap-1.5 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" /> Eliminar ahorro
             </button>

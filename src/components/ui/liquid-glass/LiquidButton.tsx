@@ -55,28 +55,28 @@ export interface LiquidButtonProps extends ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const SIZE_CLASSES: Record<LiquidButtonSize, string> = {
-  xs: "h-7 px-2.5 text-[10px] gap-1 font-bold",
-  sm: "h-8 px-3.5 text-[11px] gap-1.5 font-bold",
-  md: "h-10 px-4 text-xs gap-2 font-extrabold",
-  lg: "h-12 px-5 text-sm gap-2.5 font-extrabold",
-  xl: "h-14 px-6 text-base gap-3 font-black",
+  xs: "h-7 px-2.5 text-[10px] gap-1 font-semibold",
+  sm: "h-8 px-3.5 text-[11px] gap-1.5 font-semibold",
+  md: "h-10 px-4 text-xs gap-2 font-semibold",
+  lg: "h-12 px-5 text-sm gap-2.5 font-semibold",
+  xl: "h-14 px-6 text-base gap-3 font-semibold",
   "icon-sm": "w-8 h-8 p-0 flex items-center justify-center shrink-0",
   icon: "w-10 h-10 p-0 flex items-center justify-center shrink-0",
   "icon-lg": "w-14 h-14 p-0 flex items-center justify-center shrink-0",
 };
 
 const SHAPE_RADIUS: Record<LiquidShape, number> = {
-  pill: 999,
-  rounded: 20,
-  card: 14,
-  circle: 999,
+  pill: 12,
+  rounded: 12,
+  card: 12,
+  circle: 12,
 };
 
 const SHAPE_CLASSES: Record<LiquidShape, string> = {
-  pill: "rounded-full",
-  rounded: "lg-shape-rounded",
-  card: "lg-shape-card",
-  circle: "rounded-full aspect-square",
+  pill: "rounded-xl shadow-sm",
+  rounded: "rounded-xl shadow-sm",
+  card: "rounded-lg shadow-sm",
+  circle: "rounded-xl aspect-square shadow-sm",
 };
 
 const VARIANT_CLASSES: Record<LiquidButtonVariant, string> = {

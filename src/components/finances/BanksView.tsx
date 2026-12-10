@@ -136,20 +136,22 @@ export default function BanksView({ onBack }: { onBack: () => void }) {
 
       {/* Menú flotante para agregar banco */}
       <FormSheet isOpen={isAdding} onClose={closeAdd} title="Nuevo banco" icon={Landmark}>
-        <form onSubmit={handleAddSubmit} className="space-y-3">
-          {/* Vista previa de la tarjeta */}
+        <form onSubmit={handleAddSubmit} className="space-y-2.5">
+          {/* Vista previa compacta de la tarjeta */}
           <div
-            className="relative h-24 rounded-[18px] p-3 overflow-hidden text-white flex flex-col justify-between shadow-md"
+            className="relative h-[68px] rounded-[16px] px-3.5 py-2 overflow-hidden text-white flex flex-col justify-between shadow-md shrink-0 transition-all duration-300"
             style={{ background: cardGradient(selectedColor) }}
           >
-            <div aria-hidden className="pointer-events-none absolute -top-10 -right-8 w-32 h-32 rounded-full bg-white/15 blur-2xl" />
-            <div className="relative flex justify-between items-start">
-              <span className="text-sm font-black uppercase tracking-wide truncate">{bankName || 'Mi banco'}</span>
-              <span className="px-2 py-0.5 rounded-full bg-white/20 text-[8px] font-extrabold">
+            <div aria-hidden className="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full bg-white/15 blur-xl" />
+            <div className="relative flex justify-between items-center">
+              <span className="text-xs font-black uppercase tracking-wide truncate">{bankName || 'Mi banco'}</span>
+              <span className="px-2 py-0.5 rounded-full bg-white/20 text-[8px] font-extrabold tracking-wider uppercase">
                 {bankKind === 'TC' ? 'CRÉDITO' : 'DÉBITO'}
               </span>
             </div>
-            <span className="relative text-lg font-black">{money(parseFloat(bankBalance) || 0)}</span>
+            <span className="relative text-[16px] font-black tracking-tight leading-none">
+              {money(parseFloat(bankBalance) || 0)}
+            </span>
           </div>
 
           <Field label="Nombre del banco">
@@ -159,7 +161,6 @@ export default function BanksView({ onBack }: { onBack: () => void }) {
               value={bankName}
               onChange={(e) => setBankName(e.target.value)}
               className={fieldClass}
-              autoFocus
               required
             />
           </Field>
@@ -189,7 +190,7 @@ export default function BanksView({ onBack }: { onBack: () => void }) {
             ]}
           />
 
-          <div className="flex items-center justify-between pt-0.5">
+          <div className="flex items-center justify-between py-0.5">
             <span className="text-[10px] font-extrabold text-neutral-400 uppercase tracking-wider">Color</span>
             <div className="flex gap-2">
               {BANK_COLORS.map((c) => (
@@ -198,7 +199,7 @@ export default function BanksView({ onBack }: { onBack: () => void }) {
                   type="button"
                   aria-label={`Color ${c}`}
                   onClick={() => setSelectedColor(c)}
-                  className="w-6 h-6 rounded-full transition-transform flex items-center justify-center"
+                  className="w-6 h-6 rounded-full transition-transform flex items-center justify-center shrink-0 cursor-pointer"
                   style={{
                     backgroundColor: c,
                     transform: selectedColor === c ? 'scale(1.15)' : 'scale(1)',
